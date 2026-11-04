@@ -7,22 +7,21 @@ import { localBusinessJsonLd } from "@/lib/business";
 
 export const metadata: Metadata = {
   title: {
-    default: "Tennessee Custom Cabinets | Handcrafted Cabinetry in Middle Tennessee",
+    default: "Luxury Custom Cabinets | Franklin, Leiper's Fork, Brentwood",
     template: "%s | Tennessee Custom Cabinets",
   },
   description:
-    "Premium handcrafted custom cabinets serving Middle Tennessee, including Nashville, Franklin, Brentwood, Murfreesboro, and surrounding areas. Kitchen, bathroom, and built-in cabinetry built to last.",
+    "Amish-built, all-wood luxury custom cabinets for Franklin, Leiper's Fork, Brentwood and Williamson County homes. Inset, furniture-grade, installed.",
   keywords: [
-    "custom cabinets Tennessee",
-    "custom cabinets Nashville",
+    "luxury custom cabinets Franklin TN",
     "custom cabinets Franklin TN",
     "custom cabinets Brentwood TN",
-    "custom cabinets Murfreesboro",
-    "handcrafted cabinetry Middle Tennessee",
-    "kitchen cabinets Nashville",
-    "bathroom cabinets Tennessee",
-    "built-in cabinets Nashville",
-    "custom woodwork Middle Tennessee",
+    "custom cabinets Leiper's Fork",
+    "Amish custom cabinets Williamson County",
+    "Amish custom cabinets Nashville",
+    "luxury custom cabinets Nashville",
+    "inset cabinets Franklin TN",
+    "all-wood custom cabinetry Middle Tennessee",
   ],
   authors: [{ name: "Tennessee Custom Cabinets" }],
   creator: "Tennessee Custom Cabinets",
@@ -31,15 +30,15 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "Tennessee Custom Cabinets",
-    title: "Tennessee Custom Cabinets | Handcrafted Cabinetry in Middle Tennessee",
+    title: "Luxury Custom Cabinets | Franklin, Leiper's Fork, Brentwood",
     description:
-      "Premium handcrafted custom cabinets serving Nashville, Franklin, Brentwood, Murfreesboro, and Middle Tennessee.",
+      "Amish-built, all-wood luxury custom cabinets for Franklin, Leiper's Fork, Brentwood and Williamson County homes.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tennessee Custom Cabinets | Handcrafted Cabinetry in Middle Tennessee",
+    title: "Luxury Custom Cabinets | Franklin, Leiper's Fork, Brentwood",
     description:
-      "Premium handcrafted custom cabinets serving Nashville, Franklin, Brentwood, Murfreesboro, and Middle Tennessee.",
+      "Amish-built, all-wood luxury custom cabinets for Franklin, Leiper's Fork, Brentwood and Williamson County homes.",
   },
   icons: {
     icon: "/TN-custom-cabinets-logo.PNG",

@@ -8,9 +8,9 @@ import { ChevronDown } from "lucide-react";
 import { business } from "@/lib/business";
 
 const SLIDES = [
-  { src: "/images/projects/kitchen-04.JPG", alt: "Custom kitchen cabinetry" },
-  { src: "/images/projects/kitchen-01.JPG", alt: "Handcrafted kitchen cabinets" },
-  { src: "/images/projects/kitchen-pantry-02.JPG", alt: "Custom pantry cabinetry" },
+  { src: "/images/projects/kitchen-04.JPG", alt: "Luxury kitchen with dark stained custom cabinetry, black and brass range hood, and island on turned legs" },
+  { src: "/images/projects/kitchen-01.JPG", alt: "Kitchen island in sage green painted inset shaker cabinetry with brass pulls and white countertop" },
+  { src: "/images/projects/kitchen-pantry-02.JPG", alt: "Kitchen with stained shaker cabinets, paneled refrigerator, and glass-front uppers" },
 ];
 
 const INTERVAL_MS = 6000;
@@ -95,24 +95,26 @@ export default function Hero() {
           transition={{ duration: 1.1, delay: 0.25, ease: "easeOut" }}
           style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "1.5rem" }}
         >
-          {/* Eyebrow */}
-          <p
+          {/* H1: primary keyword, styled as the eyebrow to preserve the design */}
+          <h1
             style={{
               fontFamily: "var(--font-sans)",
               fontSize: "0.8125rem",
               fontWeight: 400,
               color: "rgba(255,255,255,0.9)",
-              letterSpacing: "0.35em",
+              letterSpacing: "0.3em",
+              lineHeight: 1.8,
               textTransform: "uppercase",
               margin: 0,
+              maxWidth: "640px",
               textShadow: "0 1px 10px rgba(0,0,0,0.8)",
             }}
           >
-            Nashville &amp; Middle Tennessee
-          </p>
+            Luxury Custom Cabinets in Franklin &amp; Williamson County
+          </h1>
 
-          {/* Headline */}
-          <h1
+          {/* Display headline (subheading) */}
+          <p
             style={{
               fontFamily: "var(--font-serif)",
               fontWeight: 300,
@@ -133,9 +135,9 @@ export default function Hero() {
                 color: "var(--brass-light)",
               }}
             >
-              Made for your Home.
+              Made for your home.
             </em>
-          </h1>
+          </p>
 
           {/* Sub-headline */}
           <p
@@ -150,8 +152,8 @@ export default function Hero() {
               textShadow: "0 1px 12px rgba(0,0,0,0.7)",
             }}
           >
-            Heirloom-quality cabinetry designed around your space,
-            your taste, and the way you live.
+            Amish-built, all-wood cabinetry with inset, furniture-grade
+            detail, designed around your home and the way you live.
           </p>
 
           {/* CTAs */}

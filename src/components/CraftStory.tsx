@@ -28,7 +28,7 @@ export default function CraftStory() {
         >
           <Image
             src="/images/projects/laundry-01.JPG"
-            alt="Handcrafted laundry room cabinetry"
+            alt="Laundry room with stained shaker cabinets to the ceiling, dark stone counter, and built-in sink"
             fill
             quality={85}
             className="object-cover object-center"

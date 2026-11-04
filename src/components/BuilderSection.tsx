@@ -199,7 +199,7 @@ export default function BuilderSection() {
         >
           <Image
             src="/images/projects/kitchen-05.JPG"
-            alt="Custom kitchen cabinetry for builders"
+            alt="Kitchen with light stained shaker cabinets, glass-front uppers, and black and brass range hood over island"
             fill
             quality={85}
             className="object-cover object-center"
