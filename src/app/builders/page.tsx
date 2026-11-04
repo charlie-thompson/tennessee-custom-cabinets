@@ -7,7 +7,7 @@ import { cities } from "@/lib/cities";
 import { services } from "@/lib/services";
 
 export const metadata: Metadata = {
-  title: { absolute: "Trade Program for Builders & Designers | Tennessee Custom Cabinets" },
+  title: { absolute: "Trade Program for Builders | Tennessee Custom Cabinets" },
   description:
     "Amish-built, all-wood custom cabinetry for custom home builders and designers in Franklin and Williamson County. Trade pricing, one point of contact, coordinated schedules.",
   alternates: { canonical: "/builders" },
