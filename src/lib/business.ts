@@ -44,8 +44,8 @@ export const business = {
   },
 
   geo: {
-    latitude: TODO("latitude"),
-    longitude: TODO("longitude"),
+    latitude: 35.754783,
+    longitude: -87.135955,
   },
 
   /** schema.org openingHours format, e.g. "Mo-Fr 08:00-17:00" */
