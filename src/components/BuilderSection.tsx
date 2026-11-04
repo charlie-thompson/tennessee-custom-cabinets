@@ -1,7 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
+import { business } from "@/lib/business";
 
 const BENEFITS = [
   {
@@ -163,7 +165,7 @@ export default function BuilderSection() {
                 Ready to partner with us?
               </p>
               <a
-                href="mailto:sandy@tennesseecustomcabinets.com"
+                href={`mailto:${business.builderEmail}`}
                 style={{
                   fontFamily: "var(--font-sans)",
                   fontSize: "0.75rem",
@@ -188,6 +190,24 @@ export default function BuilderSection() {
               >
                 Email Our Builder Team
               </a>
+              <Link
+                href="/builders"
+                style={{
+                  display: "inline-block",
+                  marginLeft: "1.5rem",
+                  fontFamily: "var(--font-sans)",
+                  fontSize: "0.7rem",
+                  fontWeight: 500,
+                  letterSpacing: "0.14em",
+                  textTransform: "uppercase",
+                  color: "rgba(255,255,255,0.75)",
+                  textDecoration: "none",
+                  borderBottom: "1px solid rgba(255,255,255,0.3)",
+                  paddingBottom: "2px",
+                }}
+              >
+                Trade Program
+              </Link>
             </motion.div>
           </div>
         </div>

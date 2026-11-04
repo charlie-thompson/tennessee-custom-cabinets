@@ -3,9 +3,11 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import LeadQuiz from "@/components/LeadQuiz";
 import JsonLd from "@/components/JsonLd";
-import { Breadcrumbs, Section, H2, P, ProjectGrid, Eyebrow, ButtonLink } from "@/components/site/ui";
+import { Breadcrumbs, Section, H2, P, ProjectGrid, Eyebrow, ButtonLink, LinkList } from "@/components/site/ui";
 import { projects, getProject, relatedProjects } from "@/lib/projects";
 import { known, SITE_URL } from "@/lib/business";
+import { getService } from "@/lib/services";
+import { cities } from "@/lib/cities";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -121,6 +123,19 @@ export default async function ProjectPage({ params }: PageProps) {
           </dl>
         )}
         <ButtonLink href="#consultation">Start a Project Like This</ButtonLink>
+        <div className="grid grid-cols-1 sm:grid-cols-2" style={{ gap: "2rem", marginTop: "3rem" }}>
+          <LinkList
+            title="Related services"
+            links={project.services
+              .map(getService)
+              .filter((s) => s !== undefined)
+              .map((s) => ({ name: s.name, href: `/services/${s.slug}` }))}
+          />
+          <LinkList
+            title="Areas we serve"
+            links={cities.slice(0, 4).map((c) => ({ name: `Custom cabinets in ${c.name}`, href: `/custom-cabinets/${c.slug}` }))}
+          />
+        </div>
       </Section>
 
       {related.length > 0 && (

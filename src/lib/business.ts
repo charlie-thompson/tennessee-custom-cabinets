@@ -32,14 +32,14 @@ export const business = {
   phoneHref: "tel:9314468034",
   phoneE164: "+19314468034",
 
-  email: TODO("general contact email"),
+  email: "sandy@tennesseecustomcabinets.com",
   builderEmail: "sandy@tennesseecustomcabinets.com",
 
   address: {
     street: "3110 New Hwy 7",
     city: "Santa Fe",
     region: "TN",
-    postalCode: TODO("ZIP code"),
+    postalCode: "38482",
     country: "US",
   },
 
@@ -49,12 +49,12 @@ export const business = {
   },
 
   /** schema.org openingHours format, e.g. "Mo-Fr 08:00-17:00" */
-  openingHours: [TODO("business hours, e.g. Mo-Fr 08:00-17:00")] as string[],
+  openingHours: ["Mo-Fr 08:00-17:00"] as string[],
+  hoursDisplay: "Monday–Friday 8:00am–5:00pm, closed Saturday and Sunday",
 
   showroom: {
     hasShowroom: true, // Process.tsx already references the showroom
-    address: TODO("showroom address (if different from shop)"),
-    hours: TODO("showroom hours / by appointment?"),
+    sameAsBusinessAddress: true, // showroom is at the business address
   },
 
   /** Primary market first. Must match LocalBusiness areaServed. */
@@ -91,16 +91,18 @@ export const business = {
     consultation: "Free in-home consultation",
   },
 
-  /** Unknowns that FAQ and service copy depend on. */
+  /** No dollar figures are published. Every project is quoted after a free in-home consultation. */
   pricing: {
-    perLinearFoot: TODO("price range per linear foot"),
-    typicalKitchenRange: TODO("typical kitchen project range"),
+    policy: "Every project is truly custom and quoted after a free in-home consultation.",
+    costDrivers: ["size and layout", "wood", "door style", "finish", "inset vs overlay construction", "hardware"],
   },
   leadTime: {
-    production: TODO("production lead time after design approval, e.g. 8–12 weeks"),
-    install: TODO("typical install duration"),
+    // PENDING owner confirmation.
+    production: "typically about 6 weeks",
+    confirmed: false,
   },
-  woodSpecies: [TODO("wood species offered, e.g. maple, cherry, white oak, walnut")] as string[],
+  /** Do not list specific species; chosen per project. */
+  materials: "All-wood construction, fully custom. Wood species, door style and finish are chosen per project.",
 
   reviews: {
     // Leave null until real review data exists. No rating schema is emitted while null.

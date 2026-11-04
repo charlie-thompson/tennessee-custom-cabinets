@@ -4,29 +4,33 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Facebook, Instagram } from "lucide-react";
-import { business, formatAddress } from "@/lib/business";
+import { business, formatAddress, cityToSlug } from "@/lib/business";
+import { services } from "@/lib/services";
+import { cities } from "@/lib/cities";
 
 function useAnchorNav() {
   const pathname = usePathname();
   return (href: string) => {
     if (!href.startsWith("#")) { window.location.href = href; return; }
-    const id = href.slice(1);
-    if (pathname === "/") {
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-    } else {
+    const target = document.getElementById(href.slice(1));
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth" });
+    } else if (pathname !== "/") {
       window.location.href = `/${href}`;
     }
   };
 }
 
 const NAV_LINKS = [
-  { label: "The Craft",         href: "#the-craft" },
-  { label: "Process",           href: "#process" },
-  { label: "About",             href: "#about" },
-  { label: "For Builders",      href: "#builders" },
+  ...services.map((s) => ({ label: s.name, href: `/services/${s.slug}` })),
+  { label: "Projects",          href: "/projects" },
+  { label: "For Builders",      href: "/builders" },
+  { label: "FAQ",               href: "/faq" },
   { label: "Resources",         href: "/resources" },
   { label: "Free Consultation", href: "#consultation" },
 ];
+
+const CITY_PAGES = new Set(cities.map((c) => c.slug));
 
 const SERVICE_CITIES = business.serviceCities;
 
@@ -91,6 +95,7 @@ export default function Footer() {
             >
               <span style={{ display: "block", color: "rgba(255,255,255,0.85)" }}>{business.name}</span>
               <span style={{ display: "block" }}>{formatAddress()}</span>
+              <span style={{ display: "block" }}>{business.hoursDisplay}</span>
             </address>
 
             {/* Phone */}
@@ -142,29 +147,34 @@ export default function Footer() {
               Navigation
             </p>
             <nav style={{ display: "flex", flexDirection: "column", gap: "0.7rem" }}>
-              {NAV_LINKS.map((link) => (
-                <button
-                  key={link.label}
-                  onClick={() => navigate(link.href)}
-                  style={{
-                    background: "none",
-                    border: "none",
-                    cursor: "pointer",
-                    textAlign: "left",
-                    padding: 0,
-                    fontFamily: "var(--font-sans)",
-                    fontSize: "0.85rem",
-                    fontWeight: 300,
-                    color: "rgba(255,255,255,0.55)",
-                    textDecoration: "none",
-                    transition: "color 0.2s ease",
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = "rgba(255,255,255,0.9)")}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(255,255,255,0.55)")}
-                >
-                  {link.label}
-                </button>
-              ))}
+              {NAV_LINKS.map((link) => {
+                const style: React.CSSProperties = {
+                  background: "none",
+                  border: "none",
+                  cursor: "pointer",
+                  textAlign: "left",
+                  padding: 0,
+                  fontFamily: "var(--font-sans)",
+                  fontSize: "0.85rem",
+                  fontWeight: 300,
+                  color: "rgba(255,255,255,0.55)",
+                  textDecoration: "none",
+                  transition: "color 0.2s ease",
+                };
+                const hover = {
+                  onMouseEnter: (e: React.MouseEvent<HTMLElement>) => (e.currentTarget.style.color = "rgba(255,255,255,0.9)"),
+                  onMouseLeave: (e: React.MouseEvent<HTMLElement>) => (e.currentTarget.style.color = "rgba(255,255,255,0.55)"),
+                };
+                return link.href.startsWith("#") ? (
+                  <button key={link.label} onClick={() => navigate(link.href)} style={style} {...hover}>
+                    {link.label}
+                  </button>
+                ) : (
+                  <Link key={link.label} href={link.href} style={style} {...hover}>
+                    {link.label}
+                  </Link>
+                );
+              })}
             </nav>
           </div>
 
@@ -184,19 +194,27 @@ export default function Footer() {
               Service Area
             </p>
             <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "0.6rem" }}>
-              {SERVICE_CITIES.map((city) => (
-                <li
-                  key={city}
-                  style={{
-                    fontFamily: "var(--font-sans)",
-                    fontSize: "0.85rem",
-                    fontWeight: 300,
-                    color: "rgba(255,255,255,0.55)",
-                  }}
-                >
-                  {city}
-                </li>
-              ))}
+              {SERVICE_CITIES.map((city) => {
+                const slug = cityToSlug(city);
+                const style: React.CSSProperties = {
+                  fontFamily: "var(--font-sans)",
+                  fontSize: "0.85rem",
+                  fontWeight: 300,
+                  color: "rgba(255,255,255,0.55)",
+                  textDecoration: "none",
+                };
+                return (
+                  <li key={city} style={style}>
+                    {CITY_PAGES.has(slug) ? (
+                      <Link href={`/custom-cabinets/${slug}`} style={style}>
+                        {city}
+                      </Link>
+                    ) : (
+                      city
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
 

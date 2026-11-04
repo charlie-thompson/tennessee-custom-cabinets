@@ -10,6 +10,11 @@ interface LeadPayload {
   timeline: string;
   budget: string;
   message: string;
+  /** "builder" for trade inquiries from /builders; defaults to the homeowner quiz. */
+  source?: "consultation" | "builder";
+  company?: string;
+  role?: string;
+  projectLocation?: string;
 }
 
 export async function POST(request: Request) {
@@ -24,6 +29,22 @@ export async function POST(request: Request) {
   // ── Log lead to console ────────────────────────────────────────────────────
   console.log("[lead]", JSON.stringify(data, null, 2));
 
+  // Trade inquiries reuse the existing HubSpot form fields: builder details are
+  // folded into "message" so no new HubSpot properties are required.
+  const isBuilder = data.source === "builder";
+  const message = isBuilder
+    ? [
+        "[TRADE INQUIRY - source: builder]",
+        `Company: ${data.company ?? ""}`,
+        `Role: ${data.role ?? ""}`,
+        `Project location: ${data.projectLocation ?? ""}`,
+        `Timeline: ${data.timeline ?? ""}`,
+        data.message ? `Details: ${data.message}` : "",
+      ]
+        .filter(Boolean)
+        .join("\n")
+    : data.message || "";
+
   // ── HubSpot Forms API ──────────────────────────────────────────────────────
   if (process.env.HUBSPOT_PORTAL_ID && process.env.HUBSPOT_FORM_GUID) {
     const url = `https://api.hsforms.com/submissions/v3/integration/submit/${process.env.HUBSPOT_PORTAL_ID}/${process.env.HUBSPOT_FORM_GUID}`;
@@ -36,13 +57,15 @@ export async function POST(request: Request) {
           { name: "lastname",         value: data.lastName },
           { name: "email",            value: data.email },
           { name: "mobilephone",      value: data.phone },
-          { name: "project_room",     value: data.roomType },
-          { name: "cabinet_style",    value: data.style },
-          { name: "project_timeline", value: data.timeline },
-          { name: "project_budget",   value: data.budget },
-          { name: "message",          value: data.message || "" },
+          { name: "project_room",     value: isBuilder ? "" : data.roomType },
+          { name: "cabinet_style",    value: isBuilder ? "" : data.style },
+          { name: "project_timeline", value: isBuilder ? "" : data.timeline },
+          { name: "project_budget",   value: isBuilder ? "" : data.budget },
+          { name: "message",          value: message },
         ],
-        context: { pageUri: "https://tennesseecustomcabinets.com", pageName: "Home" },
+        context: isBuilder
+          ? { pageUri: "https://tennesseecustomcabinets.com/builders", pageName: "Builders - Trade Inquiry" }
+          : { pageUri: "https://tennesseecustomcabinets.com", pageName: "Home" },
       }),
     });
   }
