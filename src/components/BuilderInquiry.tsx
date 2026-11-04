@@ -72,7 +72,7 @@ export default function BuilderInquiry() {
       if (!res.ok) throw new Error("Server error");
       setSubmitted(true);
     } catch {
-      setError("Something went wrong. Please try again or email us directly.");
+      setError(`We could not send your inquiry. Please call us at ${business.phoneDisplay} or try again.`);
     } finally {
       setLoading(false);
     }

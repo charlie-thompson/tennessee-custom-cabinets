@@ -241,7 +241,7 @@ export default function LeadQuiz() {
       if (!res.ok) throw new Error("Server error");
       setSubmitted(true);
     } catch {
-      setFormError("Something went wrong. Please try again or call us directly.");
+      setFormError(`We could not send your request. Please call us at ${business.phoneDisplay} or try again.`);
     } finally {
       setLoading(false);
     }

@@ -267,7 +267,7 @@ export const cities: City[] = [
     ],
     communities: [TODO("Thompson's Station communities served")],
     featuredServices: ["custom-kitchen-cabinets", "built-ins", "bathroom-vanities"],
-    nearby: ["franklin", "leipers-fork", "santa-fe"],
+    nearby: ["franklin", "spring-hill", "leipers-fork", "santa-fe"],
     faqs: [
       {
         q: "Can you replace builder-grade cabinets in a newer home?",
@@ -318,7 +318,7 @@ export const cities: City[] = [
     ],
     communities: [TODO("Santa Fe area communities / roads served")],
     featuredServices: ["custom-kitchen-cabinets", "built-ins", "custom-closets"],
-    nearby: ["thompsons-station", "leipers-fork", "franklin"],
+    nearby: ["spring-hill", "thompsons-station", "leipers-fork", "franklin"],
     faqs: [
       {
         q: "Where is Tennessee Custom Cabinets located?",
@@ -327,6 +327,106 @@ export const cities: City[] = [
       {
         q: "Do you serve Columbia and Spring Hill too?",
         a: "Yes. Both are in our service area alongside Santa Fe and Williamson County.",
+      },
+    ],
+  },
+  {
+    slug: "spring-hill",
+    name: "Spring Hill",
+    county: "Maury & Williamson Counties",
+    metaTitle: "Custom Cabinets in Spring Hill, TN | Amish-Built",
+    metaDescription:
+      "Amish-built, all-wood custom cabinets for Spring Hill, TN homes. Kitchens, mudrooms, laundry and built-ins that replace builder-grade. Free consultation.",
+    h1: "Custom Cabinets in Spring Hill, TN",
+    intro:
+      "All-wood custom cabinetry for busy Spring Hill households, built to handle daily family life and designed to look like it belongs in your home.",
+    heroImage: {
+      src: "/images/projects/kitchen-11.JPG",
+      alt: "Kitchen with white painted shaker cabinets to the ceiling, built-in refrigerator, wall ovens and nickel knobs",
+    },
+    sections: [
+      {
+        heading: "Built for how families actually live",
+        paragraphs: [
+          "Spring Hill straddles the line between Maury and Williamson counties and has grown quickly. Most of its homes are newer, built for families, and they get used hard: school mornings, sports schedules, big Sunday dinners. Cabinetry here has to work every day, not just look good in photos.",
+          "Our cabinets are Amish-crafted with all-wood construction, so drawers that get opened many times a day keep running smoothly on Blumotion slides, and doors on Blum soft-close hinges stay aligned. Real wood boxes hold up to spills and wet sponges far better than the particle board found in most production homes.",
+        ],
+      },
+      {
+        heading: "Drop zones, laundry and the rooms that keep a house running",
+        paragraphs: [
+          "In many Spring Hill homes, the biggest improvement is not the kitchen alone. A drop zone by the garage door with cubbies, hooks and closed storage, a laundry room with cabinets to the ceiling and a folding counter, or a pantry that actually holds a family's groceries can change how the whole house works. We design these rooms together with the kitchen so finishes and hardware carry through.",
+          "Homework and office stations, coffee bars and beverage centers also fit well in family homes. Each is built to the space rather than chosen from a catalog.",
+        ],
+      },
+      {
+        heading: "Close to home",
+        paragraphs: [
+          `Spring Hill is close to our Santa Fe home base and showroom, where you can see door styles, finishes and construction details in person. Every project starts with a free in-home consultation, and you will receive a detailed layout and itemized quote, typically within ${QUOTE}.`,
+        ],
+      },
+    ],
+    communities: [TODO("Spring Hill communities served")],
+    featuredServices: ["custom-kitchen-cabinets", "built-ins", "bathroom-vanities"],
+    nearby: ["thompsons-station", "santa-fe", "franklin"],
+    faqs: [
+      {
+        q: "Can you replace the builder-grade cabinets in my Spring Hill home?",
+        a: "Yes. We build all-wood custom cabinetry fitted to your existing kitchen, or we can rework the layout during design.",
+      },
+      {
+        q: "Can I see your cabinets in person before deciding?",
+        a: `Yes. Our showroom is at ${formatAddress()}, open ${business.hoursDisplay}.`,
+      },
+    ],
+  },
+  {
+    slug: "nolensville",
+    name: "Nolensville",
+    county: "Williamson County",
+    metaTitle: "Custom Cabinets in Nolensville, TN | Amish-Built",
+    metaDescription:
+      "Amish-built, all-wood custom cabinetry for Nolensville homes, from historic-district houses to new builds near Brentwood. Free in-home consultation.",
+    h1: "Custom Cabinets in Nolensville, TN",
+    intro:
+      "Solid wood cabinetry for Nolensville homes, balancing the town's small-town character with the space and function of newer construction.",
+    heroImage: {
+      src: "/images/projects/kitchen-10.JPG",
+      alt: "Kitchen corner with charcoal painted shaker cabinets, floating stained shelves and white countertop",
+    },
+    sections: [
+      {
+        heading: "Small-town character, newer homes",
+        paragraphs: [
+          "Nolensville sits in northeastern Williamson County, between Brentwood and the rolling country to the south and east. The town has kept a historic core along Nolensville Road while new neighborhoods have filled in around it. That mix shows up in what owners ask for: warmth and character that fit the town, in houses with modern, open floor plans.",
+          "Cabinetry is one of the best ways to bring that character into a newer home. Painted shaker or inset doors in a deep color, a stained island that reads like a piece of furniture, open shelving on wood brackets and cabinets to the ceiling with crown detail give a production floor plan the feel of a custom house.",
+        ],
+      },
+      {
+        heading: "Older homes and renovations",
+        paragraphs: [
+          "For older homes in and around the historic district, custom cabinetry is scribed to walls and floors that have settled over the years, so there are no awkward gaps or filler strips. Door profiles and finishes can be chosen to respect the original architecture rather than compete with it.",
+          "If you are planning a larger renovation or an addition, we coordinate with your contractor and designer so cabinetry, plumbing and lighting are planned together.",
+        ],
+      },
+      {
+        heading: "How to start",
+        paragraphs: [
+          `Request a free in-home consultation. We will measure your Nolensville home, talk through how you use the space and deliver a detailed layout and itemized quote, typically within ${QUOTE}. Your cabinetry is built by hand from solid wood and installed by professionals.`,
+        ],
+      },
+    ],
+    communities: [TODO("Nolensville communities served")],
+    featuredServices: ["custom-kitchen-cabinets", "bathroom-vanities", "built-ins"],
+    nearby: ["brentwood", "college-grove", "franklin"],
+    faqs: [
+      {
+        q: "Do you serve Nolensville?",
+        a: "Yes. Nolensville is part of our Williamson County service area, and in-home consultations are free.",
+      },
+      {
+        q: "Can custom cabinets make a newer home feel more custom?",
+        a: "Yes. Door style, finish, crown detail and furniture-style islands are designed for your home, which gives a production floor plan the character of a custom house.",
       },
     ],
   },
