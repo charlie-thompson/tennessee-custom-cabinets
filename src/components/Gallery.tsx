@@ -65,11 +65,6 @@ export default function Gallery() {
   const visible = expanded ? filtered : filtered.slice(0, previewCount);
   const hasMore = filtered.length > previewCount;
 
-  // Reset expansion on filter change
-  useEffect(() => {
-    setExpanded(false);
-  }, [activeFilter]);
-
   // Keyboard nav + scroll lock for lightbox
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -171,7 +166,7 @@ export default function Gallery() {
               return (
                 <button
                   key={filter}
-                  onClick={() => setActiveFilter(filter)}
+                  onClick={() => { setActiveFilter(filter); setExpanded(false); }}
                   style={{
                     fontFamily: "var(--font-sans)",
                     fontSize: "0.68rem",

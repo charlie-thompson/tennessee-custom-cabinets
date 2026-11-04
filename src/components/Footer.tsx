@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Facebook, Instagram } from "lucide-react";
+import { business, formatAddress } from "@/lib/business";
 
 function useAnchorNav() {
   const pathname = usePathname();
@@ -27,16 +28,7 @@ const NAV_LINKS = [
   { label: "Free Consultation", href: "#consultation" },
 ];
 
-const SERVICE_CITIES = [
-  "Nashville",
-  "Franklin",
-  "Murfreesboro",
-  "Columbia",
-  "Brentwood",
-  "Nolensville",
-  "Spring Hill",
-  "Shelbyville",
-];
+const SERVICE_CITIES = business.serviceCities;
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -85,9 +77,25 @@ export default function Footer() {
               Handcrafted cabinetry built by hand in the USA.
             </p>
 
+            {/* NAP: must match business.ts exactly */}
+            <address
+              className="text-center sm:text-left"
+              style={{
+                fontStyle: "normal",
+                fontFamily: "var(--font-sans)",
+                fontWeight: 300,
+                fontSize: "0.85rem",
+                color: "rgba(255,255,255,0.55)",
+                lineHeight: 1.75,
+              }}
+            >
+              <span style={{ display: "block", color: "rgba(255,255,255,0.85)" }}>{business.name}</span>
+              <span style={{ display: "block" }}>{formatAddress()}</span>
+            </address>
+
             {/* Phone */}
             <a
-              href="tel:9314468034"
+              href={business.phoneHref}
               style={{
                 fontFamily: "var(--font-sans)",
                 fontSize: "1rem",
@@ -100,18 +108,18 @@ export default function Footer() {
               onMouseEnter={(e) => (e.currentTarget.style.color = "var(--brass-light)")}
               onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(255,255,255,0.85)")}
             >
-              931.446.8034
+              {business.phone}
             </a>
 
             {/* Social */}
             <div style={{ display: "flex", gap: "1rem", alignItems: "center" }}>
               <SocialLink
-                href="https://www.facebook.com/profile.php?id=61581191876137"
+                href={business.social.facebook}
                 label="Facebook"
                 icon={<Facebook size={17} />}
               />
               <SocialLink
-                href="https://instagram.com/tennesseecustomcabinets"
+                href={business.social.instagram}
                 label="Instagram"
                 icon={<Instagram size={17} />}
               />

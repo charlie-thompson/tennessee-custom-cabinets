@@ -4,11 +4,12 @@ import Link from 'next/link'
 import { articles } from '@/lib/articles'
 
 export const metadata: Metadata = {
-  title: 'Resources & Insights | Tennessee Custom Cabinets',
+  title: 'Resources & Insights',
+  alternates: { canonical: '/resources' },
   description: 'Expert advice on custom cabinetry, kitchen design trends, and Amish craftsmanship for Nashville, Franklin, Brentwood, and Middle Tennessee homeowners.',
   keywords: 'custom cabinets Nashville, kitchen design trends Tennessee, Amish cabinets guide, custom cabinetry Middle Tennessee, cabinet buying guide Franklin TN',
   openGraph: {
-    title: 'Resources & Insights | Tennessee Custom Cabinets',
+    title: 'Resources & Insights',
     description: 'Expert advice on custom cabinetry, kitchen design trends, and Amish craftsmanship for Middle Tennessee homeowners.',
     type: 'website',
   },

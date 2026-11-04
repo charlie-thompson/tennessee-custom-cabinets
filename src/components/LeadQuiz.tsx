@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, CheckCircle } from "lucide-react";
+import { business } from "@/lib/business";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -303,7 +304,7 @@ export default function LeadQuiz() {
           marginBottom: "2.25rem",
         }}
       >
-        We'll reach out within one business day to schedule your free
+        We&apos;ll reach out within one business day to schedule your free
         in-home consultation.
       </p>
 
@@ -399,11 +400,11 @@ export default function LeadQuiz() {
           margin: "0 auto 2rem",
         }}
       >
-        We'll be in touch within one business day to schedule your free
+        We&apos;ll be in touch within one business day to schedule your free
         in-home consultation.
       </p>
       <a
-        href="tel:9314468034"
+        href={business.phoneHref}
         style={{
           fontFamily: "var(--font-sans)",
           fontSize: "0.7rem",
@@ -414,7 +415,7 @@ export default function LeadQuiz() {
           textDecoration: "none",
         }}
       >
-        Or call us now: 931.446.8034
+        Or call us now: {business.phoneDisplay}
       </a>
     </motion.div>
   );

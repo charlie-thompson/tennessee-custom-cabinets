@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
+import { business } from "@/lib/business";
 
 const SLIDES = [
   { src: "/images/projects/kitchen-04.JPG", alt: "Custom kitchen cabinetry" },
@@ -172,7 +173,7 @@ export default function Hero() {
               </HeroCTA>
             </div>
             <a
-              href="tel:9314468034"
+              href={business.phoneHref}
               style={{
                 fontFamily: "var(--font-serif)",
                 fontSize: "clamp(1.5rem, 3vw, 2.25rem)",
@@ -186,7 +187,7 @@ export default function Hero() {
               onMouseEnter={(e) => { e.currentTarget.style.color = "white"; }}
               onMouseLeave={(e) => { e.currentTarget.style.color = "var(--brass-light)"; }}
             >
-              931.446.8034
+              {business.phoneDisplay}
             </a>
           </div>
         </motion.div>

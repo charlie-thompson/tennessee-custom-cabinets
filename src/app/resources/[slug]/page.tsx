@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { articles, getArticleBySlug, type Article, type ArticleSection } from '@/lib/articles'
+import { articles, getArticleBySlug, type ArticleSection } from '@/lib/articles'
 import { notFound } from 'next/navigation'
 
 interface PageProps {
@@ -23,6 +23,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: article.metaTitle,
     description: article.metaDescription,
     keywords: article.keywords.join(', '),
+    alternates: { canonical: `/resources/${article.slug}` },
     openGraph: {
       title: article.metaTitle,
       description: article.metaDescription,

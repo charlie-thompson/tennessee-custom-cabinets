@@ -72,7 +72,7 @@ export default function Nav() {
           }}
         >
           {/* Logo */}
-          <a href="/" style={{ display: "flex" }}>
+          <Link href="/" style={{ display: "flex" }}>
             <Image
               src="/TN-custom-cabinets-logo.PNG"
               alt="Tennessee Custom Cabinets"
@@ -81,7 +81,7 @@ export default function Nav() {
               style={{ objectFit: "contain" }}
               priority
             />
-          </a>
+          </Link>
 
           {/* Desktop nav */}
           <div

@@ -28,7 +28,7 @@ export const articles: Article[] = [
   {
     slug: 'amish-built-cabinets-gold-standard-middle-tennessee',
     title: 'Why Amish-Built Cabinets Are the Gold Standard in Middle Tennessee Homes',
-    metaTitle: 'Amish-Built Cabinets in Middle Tennessee | Tennessee Custom Cabinets',
+    metaTitle: 'Amish-Built Cabinets in Middle Tennessee',
     metaDescription: 'Discover why Nashville, Franklin, and Brentwood homeowners choose Amish-built custom cabinets. Handcrafted quality, premium hardwoods, and timeless design for Middle Tennessee luxury homes.',
     excerpt: 'When it comes to creating a home that stands out for its beauty and craftsmanship, cabinetry plays a central role. Amish-built cabinets have earned a reputation as the gold standard for homeowners who value quality, tradition, and long-lasting luxury.',
     author: 'Charles Thompson',
@@ -118,7 +118,7 @@ export const articles: Article[] = [
   {
     slug: 'luxury-kitchen-cabinet-trends-nashville-2026',
     title: 'Luxury Kitchen Cabinets in Nashville: 2026 Trends Worth Investing In',
-    metaTitle: 'Luxury Kitchen Cabinet Trends Nashville 2026 | Tennessee Custom Cabinets',
+    metaTitle: 'Luxury Kitchen Cabinet Trends Nashville 2026',
     metaDescription: 'Explore the top luxury kitchen cabinet trends for 2026 in Nashville. From natural hardwoods and two-tone designs to smart storage and integrated appliances.',
     excerpt: 'Nashville\'s luxury kitchen scene continues to evolve. Here are the design trends defining custom cabinetry in 2026, and why investing in quality craftsmanship pays off for years to come.',
     author: 'Charles Thompson',
@@ -218,7 +218,7 @@ export const articles: Article[] = [
   {
     slug: 'franklin-homeowners-custom-cabinets-vs-stock',
     title: 'Top 5 Reasons Franklin Homeowners Choose Custom Cabinets Over Stock',
-    metaTitle: 'Custom Cabinets vs Stock in Franklin TN | Tennessee Custom Cabinets',
+    metaTitle: 'Custom Cabinets vs Stock in Franklin TN',
     metaDescription: 'Franklin, TN homeowners explain why custom cabinets outperform stock options. Better fit, premium materials, endless design choices, higher home value, and long-term savings.',
     excerpt: 'Homeowners in Franklin, Tennessee are known for valuing both style and substance. Here are the top five reasons they consistently choose custom cabinets over stock options.',
     author: 'Charles Thompson',
