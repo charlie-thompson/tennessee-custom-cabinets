@@ -27,3 +27,29 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
 }
+
+/* ── Shared link/button hovers for server-rendered pages ── */
+.tcc-btn {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.9rem 2.1rem;
+  display: inline-block;
+  border: 1px solid var(--brass);
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+.tcc-btn-filled { background-color: var(--brass); color: var(--charcoal); }
+.tcc-btn-filled:hover { background-color: var(--brass-light); border-color: var(--brass-light); }
+.tcc-btn-outline { background-color: transparent; color: var(--brass); }
+.tcc-btn-outline:hover { background-color: var(--brass); color: var(--charcoal); }
+.tcc-link { color: var(--brass); text-decoration: none; border-bottom: 1px solid rgba(181,146,76,0.35); transition: border-color 0.2s ease, color 0.2s ease; }
+.tcc-link:hover { color: var(--charcoal); border-color: var(--charcoal); }
+.tcc-link-light:hover { color: white; border-color: white; }
+.tcc-card img { transition: transform 0.55s ease; }
+.tcc-card:hover img { transform: scale(1.04); }
+.tcc-faq summary { cursor: pointer; list-style: none; }
+.tcc-faq summary::-webkit-details-marker { display: none; }
+.tcc-faq[open] .tcc-faq-icon { transform: rotate(45deg); }

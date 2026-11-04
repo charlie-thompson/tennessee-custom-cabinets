@@ -5,40 +5,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import { projects } from "@/lib/projects";
 
-interface GalleryImage {
-  file: string;
-  category: "Kitchen" | "Bathroom" | "Closet" | "Laundry";
-  title: string;
-  alt: string;
-  h: number; // display height in px for masonry variety
-}
-
-const IMAGES: GalleryImage[] = [
-  { file: "kitchen-01.JPG",      category: "Kitchen",   title: "Craftsman Kitchen Suite",      alt: "Kitchen island in sage green painted inset shaker cabinetry with white countertop, sink, brass pulls and lake-view windows", h: 300 },
-  { file: "kitchen-02.JPG",      category: "Kitchen",   title: "White Shaker Kitchen",          alt: "Kitchen with white painted perimeter cabinets, stained wood island with wine cubbies, copper range hood, dark stone counters", h: 380 },
-  { file: "kitchen-03.JPG",      category: "Kitchen",   title: "Modern Farmhouse Kitchen",      alt: "Kitchen with dark stained flat-panel cabinetry, paneled refrigerator, brass bar pulls, glass uppers, arched doorway, large island", h: 260 },
-  { file: "kitchen-04.JPG",      category: "Kitchen",   title: "Custom Island Kitchen",         alt: "Kitchen with dark stained cabinetry, black hood with brass trim, dark island with turned legs, arched openings, brass pendants", h: 420 },
-  { file: "kitchen-05.JPG",      category: "Kitchen",   title: "Two-Tone Kitchen Design",       alt: "Kitchen with light stained shaker cabinets, crown molding, striped black and brass hood, marble-look counters, glass uppers", h: 300 },
-  { file: "kitchen06.JPG",       category: "Kitchen",   title: "Classic Painted Kitchen",       alt: "Kitchen corner of light stained shaker cabinets with crown molding, paneled refrigerator, double wall oven, brass bar pulls", h: 340 },
-  { file: "kitchen-07.JPG",      category: "Kitchen",   title: "Transitional Kitchen",          alt: "Kitchen with black painted inset cabinets, brass pulls, brick range alcove with wood mantel, walnut-tone bar top island", h: 280 },
-  { file: "kitchen-08.JPG",      category: "Kitchen",   title: "Inset Door Kitchen",            alt: "Kitchen with black painted cabinets, glass-front uppers with X mullions, open shelves, brass pulls, white counters, island", h: 380 },
-  { file: "kitchen-09.JPG",      category: "Kitchen",   title: "Moody Dark Kitchen",            alt: "Kitchen island with white stone top and angled stained wood bar section, black painted cabinets, brick hood, steel appliances", h: 320 },
-  { file: "kitchen-10.JPG",      category: "Kitchen",   title: "Open Concept Kitchen",          alt: "Kitchen corner with charcoal painted shaker cabinets, floating stained shelves, white countertop, beverage fridge, nickel pulls", h: 260 },
-  { file: "kitchen-11.JPG",      category: "Kitchen",   title: "Butler's Pantry Kitchen",       alt: "Kitchen with white painted shaker cabinets to the ceiling, built-in refrigerator, wall ovens, microwave and nickel knobs", h: 400 },
-  { file: "kitchen-12.JPG",      category: "Kitchen",   title: "Full-Height Cabinet Kitchen",   alt: "Kitchen with white painted shaker cabinets, glass-top uppers, arched window, white counters, undermount sink, island cooktop", h: 300 },
-  { file: "kitchen-dining-01.JPG", category: "Kitchen", title: "Kitchen & Dining Built-Ins",   alt: "Kitchen with light stained shaker cabinets, glass-front uppers, wine refrigerators, stone backsplash, curved wood plank ceiling", h: 360 },
-  { file: "kitchen-dining-02.JPG", category: "Kitchen", title: "Dining Room Cabinetry",        alt: "Kitchen wall of light stained shaker cabinets with glass uppers, paired glass-door wine fridges, stone slab backsplash", h: 280 },
-  { file: "kitchen-pantry-01.JPG", category: "Kitchen", title: "Walk-In Pantry System",        alt: "Kitchen with medium brown stained shaker cabinets to the ceiling, black range hood, stone slab backsplash, black counter", h: 380 },
-  { file: "kitchen-pantry-02.JPG", category: "Kitchen", title: "Custom Pantry Storage",        alt: "Kitchen with medium brown stained shaker cabinets, paneled refrigerator, glass-front uppers, long bar pulls, veined stone tops", h: 320 },
-  { file: "coffee-bar-01.JPG",   category: "Kitchen",   title: "Custom Coffee Bar",             alt: "Black painted base cabinet with inset shaker doors, brass pulls, white stone top and three floating stained wood shelves above", h: 340 },
-  { file: "bathroom-01.JPG",     category: "Bathroom",  title: "Primary Bath Vanity",           alt: "Bathroom with dark stained wood double vanity, tall linen towers with curved panel detail, marble top, glass shower and tub", h: 420 },
-  { file: "bathroom-02.JPG",     category: "Bathroom",  title: "Double Vanity Suite",           alt: "Bathroom double vanity in light stained wood with inset doors and drawers, brass bar pulls, veined stone top, makeup knee space", h: 360 },
-  { file: "bathroom-03.JPG",     category: "Bathroom",  title: "Guest Bath Cabinetry",          alt: "Bathroom double vanity with light stained shaker doors and drawers, brass pulls, veined stone top, gold-framed mirrors", h: 300 },
-  { file: "closet-01.JPG",       category: "Closet",    title: "Custom Reach-In Closet",        alt: "Walk-in closet with light textured slab cabinets, open shelving, central island with blue-gray drawers and marble top", h: 440 },
-  { file: "laundry-01.JPG",      category: "Laundry",   title: "Laundry Room Built-Ins",        alt: "Laundry room with stained shaker cabinets to the ceiling, black knobs, dark stone counter and sink, side-by-side washer dryer", h: 320 },
-  { file: "laundry-02.JPG",      category: "Laundry",   title: "Custom Laundry Cabinetry",      alt: "Close view of stained shaker cabinets with black knobs and bar pulls, dark stone backsplash, black faucet and pet bowl nook", h: 280 },
-];
+const IMAGES = projects.map((p) => ({
+  slug: p.slug,
+  src: p.images[0].src,
+  alt: p.images[0].alt,
+  category: p.category,
+  title: p.title,
+  h: p.h,
+}));
 
 const FILTERS = ["All", "Kitchen", "Bathroom", "Closet", "Laundry"] as const;
 type Filter = (typeof FILTERS)[number];
@@ -216,7 +192,7 @@ export default function Gallery() {
             >
               {visible.map((img, i) => (
                 <div
-                  key={img.file}
+                  key={img.slug}
                   style={{
                     position: "relative",
                     breakInside: "avoid",
@@ -230,7 +206,7 @@ export default function Gallery() {
                   onMouseLeave={() => setHoveredIndex(null)}
                 >
                   <Image
-                    src={`/images/projects/${img.file}`}
+                    src={img.src}
                     alt={img.alt}
                     fill
                     quality={80}
@@ -272,7 +248,9 @@ export default function Gallery() {
                     >
                       {img.category}
                     </span>
-                    <span
+                    <Link
+                      href={`/projects/${img.slug}`}
+                      onClick={(e) => e.stopPropagation()}
                       style={{
                         fontFamily: "var(--font-serif)",
                         fontSize: "1.15rem",
@@ -280,10 +258,11 @@ export default function Gallery() {
                         color: "var(--cream)",
                         lineHeight: 1.2,
                         display: "block",
+                        textDecoration: "none",
                       }}
                     >
                       {img.title}
-                    </span>
+                    </Link>
                   </div>
                 </div>
               ))}
@@ -365,10 +344,28 @@ export default function Gallery() {
           <div
             style={{
               display: "flex",
+              flexWrap: "wrap",
               justifyContent: "center",
+              gap: "1rem",
               marginTop: "4rem",
             }}
           >
+            <Link
+              href="/projects"
+              style={{
+                fontFamily: "var(--font-sans)",
+                fontSize: "0.75rem",
+                fontWeight: 500,
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+                color: "var(--charcoal)",
+                padding: "1rem 1.5rem",
+                textDecoration: "none",
+                display: "inline-block",
+              }}
+            >
+              Browse Project Details
+            </Link>
             <Link
               href="#consultation"
               style={{
@@ -435,7 +432,7 @@ export default function Gallery() {
               onClick={(e) => e.stopPropagation()}
             >
               <Image
-                src={`/images/projects/${lightboxImage.file}`}
+                src={lightboxImage.src}
                 alt={lightboxImage.alt}
                 fill
                 quality={90}
@@ -476,6 +473,20 @@ export default function Gallery() {
                 >
                   {lightboxImage.title}
                 </span>
+                <Link
+                  href={`/projects/${lightboxImage.slug}`}
+                  style={{
+                    fontFamily: "var(--font-sans)",
+                    fontSize: "0.6rem",
+                    fontWeight: 500,
+                    color: "var(--brass-light)",
+                    letterSpacing: "0.2em",
+                    textTransform: "uppercase",
+                    textDecoration: "none",
+                  }}
+                >
+                  View project →
+                </Link>
               </div>
 
               {/* Counter */}
