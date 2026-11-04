@@ -5,6 +5,7 @@ import CraftStory from "@/components/CraftStory";
 import Process from "@/components/Process";
 import BuilderSection from "@/components/BuilderSection";
 import LeadQuiz from "@/components/LeadQuiz";
+import FaqSection from "@/components/site/FaqSection";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -18,6 +19,7 @@ export default function Home() {
       <CraftStory />
       <Process />
       <BuilderSection />
+      <FaqSection />
       <LeadQuiz />
     </main>
   );

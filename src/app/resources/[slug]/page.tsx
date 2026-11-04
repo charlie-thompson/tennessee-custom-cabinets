@@ -3,6 +3,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { articles, getArticleBySlug, type ArticleSection } from '@/lib/articles'
 import { notFound } from 'next/navigation'
+import JsonLd from '@/components/JsonLd'
+import { business, SITE_URL } from '@/lib/business'
 
 interface PageProps {
   params: Promise<{ slug: string }>
@@ -156,33 +158,37 @@ export default async function ArticlePage({ params }: PageProps) {
   // Get related articles (exclude current)
   const relatedArticles = articles.filter(a => a.slug !== slug).slice(0, 2)
 
-  // JSON-LD structured data for SEO
+  // JSON-LD structured data for SEO (dates as ISO 8601)
+  const isoDate = (d: string) => new Date(d).toISOString().slice(0, 10)
+  const pageUrl = `${SITE_URL}/resources/${article.slug}`
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: article.title,
     description: article.metaDescription,
+    url: pageUrl,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
     author: {
       '@type': 'Person',
       name: article.author,
+      worksFor: { '@id': `${SITE_URL}/#business` },
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Tennessee Custom Cabinets',
-      url: 'https://tennesseecustomcabinets.com',
+      '@id': `${SITE_URL}/#business`,
+      name: business.name,
+      url: SITE_URL,
+      logo: { '@type': 'ImageObject', url: business.logo },
     },
-    datePublished: article.date,
-    dateModified: article.updated,
-    image: article.heroImage,
+    datePublished: isoDate(article.date),
+    dateModified: isoDate(article.updated),
+    image: `${SITE_URL}${article.heroImage}`,
     keywords: article.keywords.join(', '),
   }
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
 
       <main>
         {/* ── Article Hero ── */}
@@ -490,7 +496,7 @@ export default async function ArticlePage({ params }: PageProps) {
               marginTop: '16px',
               fontWeight: 300,
             }}>
-              Serving Nashville, Franklin, Brentwood, Murfreesboro & all of Middle Tennessee
+              Serving Franklin, Leiper&apos;s Fork, College Grove, Brentwood & Williamson County
             </p>
           </div>
         </section>
