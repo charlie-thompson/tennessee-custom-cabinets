@@ -42,7 +42,12 @@ export const metadata: Metadata = {
       "Amish-built, all-wood luxury custom cabinets for Franklin, Leiper's Fork, Brentwood and Williamson County homes.",
   },
   icons: {
-    icon: "/TN-custom-cabinets-logo.PNG",
+    // Square TCC icon for Google results and browser tabs (Google requires square).
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
+    ],
+    // Phone home-screen icon keeps the wood-sign logo.
     apple: "/TN-custom-cabinets-logo.PNG",
   },
   robots: {
