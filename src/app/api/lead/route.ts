@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { business } from "@/lib/business";
+import type { Attribution } from "@/lib/attribution";
 
 interface LeadPayload {
   firstName: string;
@@ -17,6 +18,46 @@ interface LeadPayload {
   company?: string;
   role?: string;
   projectLocation?: string;
+  zip?: string;
+  attribution?: Partial<Attribution>;
+}
+
+const clean = (v: unknown, max = 300) => String(v ?? "").slice(0, max);
+
+/** One-line summary of where the lead came from, for the email and HubSpot note. */
+function attributionLines(a: Partial<Attribution> | undefined): string[] {
+  if (!a) return ["Lead source: unknown (no tracking data)"];
+  const t = a.last ?? {};
+  const clickId = t.gclid ? `gclid=${t.gclid}` : t.gbraid ? `gbraid=${t.gbraid}` : t.wbraid ? `wbraid=${t.wbraid}` : t.fbclid ? `fbclid=${t.fbclid}` : "";
+  return [
+    `Lead source: ${clean(a.channel) || "unknown"}`,
+    t.utm_campaign ? `Campaign: ${clean(t.utm_campaign)}${t.utm_term ? ` (keyword: ${clean(t.utm_term)})` : ""}` : "",
+    t.landing_page ? `Landing page: ${clean(t.landing_page)}` : "",
+    a.first?.landing_page && a.first.landing_page !== t.landing_page ? `First visit page: ${clean(a.first.landing_page)}` : "",
+    clickId ? `Ad click ID: ${clean(clickId, 600)}` : "",
+  ].filter(Boolean);
+}
+
+/**
+ * Optional HubSpot contact properties for attribution. Only sent when
+ * HUBSPOT_ATTRIBUTION_FIELDS=true, because HubSpot rejects fields that are not
+ * on the form. Create these properties and add them to the form as hidden
+ * fields first: zip (built in), gclid, fbclid, lead_channel, utm_source,
+ * utm_medium, utm_campaign, utm_term.
+ */
+function attributionFields(data: LeadPayload) {
+  if (process.env.HUBSPOT_ATTRIBUTION_FIELDS !== "true") return [];
+  const t = data.attribution?.last ?? {};
+  return [
+    { name: "zip",          value: clean(data.zip, 10) },
+    { name: "gclid",        value: clean(t.gclid || t.gbraid || t.wbraid, 600) },
+    { name: "fbclid",       value: clean(t.fbclid, 600) },
+    { name: "lead_channel", value: clean(data.attribution?.channel) },
+    { name: "utm_source",   value: clean(t.utm_source) },
+    { name: "utm_medium",   value: clean(t.utm_medium) },
+    { name: "utm_campaign", value: clean(t.utm_campaign) },
+    { name: "utm_term",     value: clean(t.utm_term) },
+  ].filter((f) => f.value);
 }
 
 type Result = { ok: true } | { ok: false; error: string };
@@ -29,7 +70,18 @@ const escapeHtml = (v: unknown) =>
     .replace(/"/g, "&quot;");
 
 // ── HubSpot Forms API ────────────────────────────────────────────────────────
+// If HubSpot rejects the submission (for example the project_budget dropdown
+// doesn't have the new quiz options yet, or attribution fields aren't on the
+// form), retry once with just the core fields and everything else in the message.
 async function submitToHubSpot(data: LeadPayload, isBuilder: boolean, message: string): Promise<Result> {
+  const first = await submitToHubSpotOnce(data, isBuilder, message, false);
+  if (first.ok || !first.error.startsWith("HubSpot 400")) return first;
+  const fallbackMessage = [data.budget ? `Budget: ${data.budget}` : "", message].filter(Boolean).join("\n");
+  const retry = await submitToHubSpotOnce(data, isBuilder, fallbackMessage, true);
+  return retry.ok ? retry : { ok: false, error: `${first.error} | retry: ${retry.error}` };
+}
+
+async function submitToHubSpotOnce(data: LeadPayload, isBuilder: boolean, message: string, minimal: boolean): Promise<Result> {
   const { HUBSPOT_PORTAL_ID, HUBSPOT_FORM_GUID } = process.env;
   if (!HUBSPOT_PORTAL_ID || !HUBSPOT_FORM_GUID) {
     return { ok: false, error: "HubSpot not configured (HUBSPOT_PORTAL_ID / HUBSPOT_FORM_GUID missing)" };
@@ -48,12 +100,18 @@ async function submitToHubSpot(data: LeadPayload, isBuilder: boolean, message: s
           { name: "project_room",     value: isBuilder ? "" : data.roomType },
           { name: "cabinet_style",    value: isBuilder ? "" : data.style },
           { name: "project_timeline", value: isBuilder ? "" : data.timeline },
-          { name: "project_budget",   value: isBuilder ? "" : data.budget },
+          ...(minimal ? [] : [{ name: "project_budget", value: isBuilder ? "" : data.budget }]),
           { name: "message",          value: message },
+          ...(minimal ? [] : attributionFields(data)),
         ],
-        context: isBuilder
-          ? { pageUri: "https://tennesseecustomcabinets.com/builders", pageName: "Builders - Trade Inquiry" }
-          : { pageUri: "https://tennesseecustomcabinets.com", pageName: "Home" },
+        // hutk links the visitor's tracked page views to the contact, which is what
+        // fills in HubSpot's "Original source" (Paid search, Organic, Social...).
+        context: {
+          ...(data.attribution?.hutk ? { hutk: clean(data.attribution.hutk, 100) } : {}),
+          pageUri: clean(data.attribution?.pageUri, 500) ||
+            (isBuilder ? "https://tennesseecustomcabinets.com/builders" : "https://tennesseecustomcabinets.com"),
+          pageName: clean(data.attribution?.pageName, 200) || (isBuilder ? "Builders - Trade Inquiry" : "Home"),
+        },
       }),
     });
     if (!res.ok) {
@@ -82,6 +140,7 @@ async function sendNotification(data: LeadPayload, isBuilder: boolean, hubspot: 
         ["Project location", data.projectLocation],
         ["Timeline", data.timeline],
         ["Details", data.message],
+        ...attributionLines(data.attribution).map((l): [string, unknown] => ["Tracking", l]),
       ]
     : [
         ["Source", "Homeowner consultation quiz"],
@@ -92,7 +151,9 @@ async function sendNotification(data: LeadPayload, isBuilder: boolean, hubspot: 
         ["Style", data.style],
         ["Timeline", data.timeline],
         ["Budget", data.budget],
+        ["Zip", data.zip],
         ["Message", data.message],
+        ...attributionLines(data.attribution).map((l): [string, unknown] => ["Tracking", l]),
       ];
 
   const hubspotNote = hubspot.ok
@@ -104,8 +165,8 @@ async function sendNotification(data: LeadPayload, isBuilder: boolean, hubspot: 
     .join("")}</table>`;
 
   const subject = `${hubspot.ok ? "" : "[HubSpot FAILED] "}New ${isBuilder ? "Trade Inquiry" : "Lead"}: ${data.firstName} ${data.lastName}${
-    isBuilder ? ` - ${data.company ?? ""}` : ` - ${data.roomType} (${data.budget})`
-  }`;
+    isBuilder ? ` - ${data.company ?? ""}` : ` - ${data.roomType} (${data.budget}, ${data.zip ?? "no zip"})`
+  } [${clean(data.attribution?.channel) || "unknown source"}]`;
 
   try {
     const resend = new Resend(process.env.RESEND_API_KEY);
@@ -149,9 +210,10 @@ export async function POST(request: Request) {
       ]
         .filter(Boolean)
         .join("\n")
-    : data.message || "";
+    : [data.zip ? `Zip: ${data.zip}` : "", data.message || ""].filter(Boolean).join("\n");
+  const fullMessage = [message, "", ...attributionLines(data.attribution)].join("\n").trim();
 
-  const hubspot = await submitToHubSpot(data, isBuilder, message);
+  const hubspot = await submitToHubSpot(data, isBuilder, fullMessage);
   if (!hubspot.ok) console.error("[lead] HubSpot failed:", hubspot.error, "\nLead:", JSON.stringify(data));
 
   // ── Anthropic - personalized follow-up email copy ─────────────────────────

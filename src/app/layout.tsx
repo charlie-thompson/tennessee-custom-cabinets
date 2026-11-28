@@ -3,6 +3,7 @@ import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
+import Tracking from "@/components/Tracking";
 import { localBusinessJsonLd } from "@/lib/business";
 
 export const metadata: Metadata = {
@@ -59,6 +60,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased">
+        <Tracking />
         <JsonLd data={localBusinessJsonLd()} />
         <Nav />
         {children}

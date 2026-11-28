@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, CheckCircle } from "lucide-react";
 import { business } from "@/lib/business";
+import { getAttribution, pushLeadEvent } from "@/lib/attribution";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -17,12 +18,13 @@ interface QuizData {
   lastName: string;
   email: string;
   phone: string;
+  zip: string;
   message: string;
 }
 
 const EMPTY: QuizData = {
   roomType: "", style: "", timeline: "", budget: "",
-  firstName: "", lastName: "", email: "", phone: "", message: "",
+  firstName: "", lastName: "", email: "", phone: "", zip: "", message: "",
 };
 
 // ─── Step config ──────────────────────────────────────────────────────────────
@@ -70,10 +72,10 @@ const STEP_4 = {
   field: "budget" as const,
   cols: 2,
   options: [
-    { label: "$10k–$25k" },
-    { label: "$25k–$50k" },
-    { label: "$50k+" },
-    { label: "Not sure" },
+    { label: "Under $50k" },
+    { label: "$50k–$100k" },
+    { label: "$100k–$250k" },
+    { label: "$250k+" },
   ],
 };
 
@@ -219,15 +221,16 @@ export default function LeadQuiz() {
   const goBack = () => setStep((s) => Math.max(1, s - 1));
 
   const isFormValid = () => {
-    const { firstName, lastName, email, phone } = quizData;
+    const { firstName, lastName, email, phone, zip } = quizData;
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    return firstName.trim() && lastName.trim() && emailOk && phone.trim();
+    const zipOk = /^\d{5}$/.test(zip.trim());
+    return firstName.trim() && lastName.trim() && emailOk && phone.trim() && zipOk;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!isFormValid()) {
-      setFormError("Please fill in all required fields with a valid email.");
+      setFormError("Please fill in all required fields with a valid email and 5-digit project zip code.");
       return;
     }
     setFormError("");
@@ -236,9 +239,16 @@ export default function LeadQuiz() {
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(quizData),
+        body: JSON.stringify({ ...quizData, zip: quizData.zip.trim(), attribution: getAttribution() }),
       });
       if (!res.ok) throw new Error("Server error");
+      pushLeadEvent({
+        type: "consultation",
+        email: quizData.email,
+        phone: quizData.phone,
+        budget: quizData.budget,
+        zip: quizData.zip.trim(),
+      });
       setSubmitted(true);
     } catch {
       setFormError(`We could not send your request. Please call us at ${business.phoneDisplay} or try again.`);
@@ -317,6 +327,13 @@ export default function LeadQuiz() {
           <FormField label="Email"  type="email" value={quizData.email} onChange={set("email")} required />
           <FormField label="Phone"  type="tel"   value={quizData.phone} onChange={set("phone")} required placeholder="615-555-0100" />
         </div>
+        <FormField
+          label="Project Zip Code"
+          value={quizData.zip}
+          onChange={set("zip")}
+          required
+          placeholder="37069"
+        />
         <FormField
           label="Anything else we should know? (optional)"
           value={quizData.message}

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CheckCircle } from "lucide-react";
 import { business } from "@/lib/business";
+import { getAttribution, pushLeadEvent } from "@/lib/attribution";
 
 const ROLES = ["Builder", "Interior Designer", "Architect", "Developer", "Other"];
 
@@ -67,9 +68,10 @@ export default function BuilderInquiry() {
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, source: "builder" }),
+        body: JSON.stringify({ ...data, source: "builder", attribution: getAttribution() }),
       });
       if (!res.ok) throw new Error("Server error");
+      pushLeadEvent({ type: "builder", email: data.email, phone: data.phone });
       setSubmitted(true);
     } catch {
       setError(`We could not send your inquiry. Please call us at ${business.phoneDisplay} or try again.`);
