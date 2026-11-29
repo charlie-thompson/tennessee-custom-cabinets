@@ -172,7 +172,8 @@ async function sendNotification(data: LeadPayload, isBuilder: boolean, hubspot: 
     const resend = new Resend(process.env.RESEND_API_KEY);
     const { error } = await resend.emails.send({
       from: `Tennessee Custom Cabinets <${process.env.RESEND_FROM_EMAIL ?? "leads@tennesseecustomcabinets.com"}>`,
-      to: process.env.NOTIFICATION_EMAIL ?? business.email,
+      // Comma-separated list, e.g. "sandy@tennesseecustomcabinets.com, cthompson@paradexo.com"
+      to: (process.env.NOTIFICATION_EMAIL ?? business.email).split(",").map((e) => e.trim()).filter(Boolean),
       replyTo: data.email,
       subject,
       html,
