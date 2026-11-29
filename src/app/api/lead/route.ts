@@ -20,6 +20,8 @@ interface LeadPayload {
   projectLocation?: string;
   zip?: string;
   attribution?: Partial<Attribution>;
+  /** Set server-side from the request headers, never from the client. */
+  ipAddress?: string;
 }
 
 const clean = (v: unknown, max = 300) => String(v ?? "").slice(0, max);
@@ -111,6 +113,9 @@ async function submitToHubSpotOnce(data: LeadPayload, isBuilder: boolean, messag
         // fills in HubSpot's "Original source" (Paid search, Organic, Social...).
         context: {
           ...(data.attribution?.hutk ? { hutk: clean(data.attribution.hutk, 100) } : {}),
+          // The visitor's real IP. Without it HubSpot sees Vercel's server IP and
+          // flags the submission as spam ("invalid country").
+          ...(data.ipAddress ? { ipAddress: data.ipAddress } : {}),
           pageUri: clean(data.attribution?.pageUri, 500) ||
             (isBuilder ? "https://tennesseecustomcabinets.com/builders" : "https://tennesseecustomcabinets.com"),
           pageName: clean(data.attribution?.pageName, 200) || (isBuilder ? "Builders - Trade Inquiry" : "Home"),
@@ -201,6 +206,11 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json({ success: false, error: "Invalid request body" }, { status: 400 });
   }
+
+  // Visitor IP from Vercel's headers (ignore anything the client sent).
+  const forwarded = request.headers.get("x-forwarded-for") ?? request.headers.get("x-real-ip") ?? "";
+  const ip = forwarded.split(",")[0]?.trim();
+  data.ipAddress = ip && /^[0-9a-fA-F:.]{3,45}$/.test(ip) ? ip : undefined;
 
   // ── Log lead to console ────────────────────────────────────────────────────
   console.log("[lead]", JSON.stringify(data, null, 2));
