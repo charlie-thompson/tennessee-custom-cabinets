@@ -43,7 +43,8 @@ function attributionLines(a: Partial<Attribution> | undefined): string[] {
  * HUBSPOT_ATTRIBUTION_FIELDS=true, because HubSpot rejects fields that are not
  * on the form. Create these properties and add them to the form as hidden
  * fields first: zip (built in), gclid, fbclid, lead_channel, utm_source,
- * utm_medium, utm_campaign, utm_term.
+ * utm_medium. (Campaign and keyword go in the message text; the free HubSpot
+ * plan has no room for more custom properties.)
  */
 function attributionFields(data: LeadPayload) {
   if (process.env.HUBSPOT_ATTRIBUTION_FIELDS !== "true") return [];
@@ -55,12 +56,10 @@ function attributionFields(data: LeadPayload) {
     { name: "lead_channel", value: clean(data.attribution?.channel) },
     { name: "utm_source",   value: clean(t.utm_source) },
     { name: "utm_medium",   value: clean(t.utm_medium) },
-    { name: "utm_campaign", value: clean(t.utm_campaign) },
-    { name: "utm_term",     value: clean(t.utm_term) },
   ].filter((f) => f.value);
 }
 
-type Result = { ok: true } | { ok: false; error: string };
+type Result = { ok: true; warning?: string } | { ok: false; error: string };
 
 const escapeHtml = (v: unknown) =>
   String(v ?? "")
@@ -78,7 +77,11 @@ async function submitToHubSpot(data: LeadPayload, isBuilder: boolean, message: s
   if (first.ok || !first.error.startsWith("HubSpot 400")) return first;
   const fallbackMessage = [data.budget ? `Budget: ${data.budget}` : "", message].filter(Boolean).join("\n");
   const retry = await submitToHubSpotOnce(data, isBuilder, fallbackMessage, true);
-  return retry.ok ? retry : { ok: false, error: `${first.error} | retry: ${retry.error}` };
+  if (retry.ok) {
+    console.warn("[lead] HubSpot rejected the full submission; saved core fields only:", first.error);
+    return { ok: true, warning: `HubSpot rejected some fields, so only the core fields were saved (budget, zip and tracking are in the message). Error: ${first.error}` };
+  }
+  return { ok: false, error: `${first.error} | retry: ${retry.error}` };
 }
 
 async function submitToHubSpotOnce(data: LeadPayload, isBuilder: boolean, message: string, minimal: boolean): Promise<Result> {
@@ -157,14 +160,16 @@ async function sendNotification(data: LeadPayload, isBuilder: boolean, hubspot: 
       ];
 
   const hubspotNote = hubspot.ok
-    ? ""
+    ? hubspot.warning
+      ? `<p style="color:#b54708"><strong>HubSpot saved this lead with core fields only.</strong><br/>${escapeHtml(hubspot.warning)}</p>`
+      : ""
     : `<p style="color:#b42318"><strong>HubSpot submission FAILED. This lead is NOT in HubSpot; add it manually.</strong><br/>${escapeHtml(hubspot.error)}</p>`;
 
   const html = `${hubspotNote}<table cellpadding="6">${rows
     .map(([k, v]) => `<tr><td><strong>${escapeHtml(k)}</strong></td><td>${escapeHtml(v)}</td></tr>`)
     .join("")}</table>`;
 
-  const subject = `${hubspot.ok ? "" : "[HubSpot FAILED] "}New ${isBuilder ? "Trade Inquiry" : "Lead"}: ${data.firstName} ${data.lastName}${
+  const subject = `${hubspot.ok ? (hubspot.warning ? "[HubSpot partial] " : "") : "[HubSpot FAILED] "}New ${isBuilder ? "Trade Inquiry" : "Lead"}: ${data.firstName} ${data.lastName}${
     isBuilder ? ` - ${data.company ?? ""}` : ` - ${data.roomType} (${data.budget}, ${data.zip ?? "no zip"})`
   } [${clean(data.attribution?.channel) || "unknown source"}]`;
 
