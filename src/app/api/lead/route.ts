@@ -59,7 +59,7 @@ function attributionFields(data: LeadPayload) {
   ].filter((f) => f.value);
 }
 
-type Result = { ok: true; warning?: string } | { ok: false; error: string };
+type Result = { ok: true; warning?: string; detail?: string } | { ok: false; error: string };
 
 const escapeHtml = (v: unknown) =>
   String(v ?? "")
@@ -79,7 +79,7 @@ async function submitToHubSpot(data: LeadPayload, isBuilder: boolean, message: s
   const retry = await submitToHubSpotOnce(data, isBuilder, fallbackMessage, true);
   if (retry.ok) {
     console.warn("[lead] HubSpot rejected the full submission; saved core fields only:", first.error);
-    return { ok: true, warning: `HubSpot rejected some fields, so only the core fields were saved (budget, zip and tracking are in the message). Error: ${first.error}` };
+    return { ok: true, detail: retry.detail, warning: `HubSpot rejected some fields, so only the core fields were saved (budget, zip and tracking are in the message). Error: ${first.error}` };
   }
   return { ok: false, error: `${first.error} | retry: ${retry.error}` };
 }
@@ -121,7 +121,8 @@ async function submitToHubSpotOnce(data: LeadPayload, isBuilder: boolean, messag
       const body = await res.text().catch(() => "<unreadable body>");
       return { ok: false, error: `HubSpot ${res.status} ${res.statusText}: ${body}` };
     }
-    return { ok: true };
+    const okBody = await res.text().catch(() => "");
+    return { ok: true, detail: `HTTP ${res.status}${minimal ? " (core fields only)" : ""}, portal ${HUBSPOT_PORTAL_ID}, form ...${HUBSPOT_FORM_GUID.slice(-6)}: ${okBody.slice(0, 300)}` };
   } catch (err) {
     return { ok: false, error: `HubSpot request failed: ${err instanceof Error ? err.stack ?? err.message : String(err)}` };
   }
@@ -144,6 +145,7 @@ async function sendNotification(data: LeadPayload, isBuilder: boolean, hubspot: 
         ["Timeline", data.timeline],
         ["Details", data.message],
         ...attributionLines(data.attribution).map((l): [string, unknown] => ["Tracking", l]),
+        ["HubSpot", hubspot.ok ? hubspot.detail : hubspot.error],
       ]
     : [
         ["Source", "Homeowner consultation quiz"],
@@ -157,6 +159,7 @@ async function sendNotification(data: LeadPayload, isBuilder: boolean, hubspot: 
         ["Zip", data.zip],
         ["Message", data.message],
         ...attributionLines(data.attribution).map((l): [string, unknown] => ["Tracking", l]),
+        ["HubSpot", hubspot.ok ? hubspot.detail : hubspot.error],
       ];
 
   const hubspotNote = hubspot.ok
