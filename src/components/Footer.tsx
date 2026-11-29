@@ -294,7 +294,10 @@ export default function Footer() {
             margin: 0,
           }}
         >
-          © {year} Tennessee Custom Cabinets. All rights reserved.
+          © {year} Tennessee Custom Cabinets. All rights reserved.{" "}
+          <a href="/privacy" style={{ color: "rgba(255,255,255,0.45)", textDecoration: "underline" }}>
+            Privacy Policy
+          </a>
         </p>
         <p
           style={{

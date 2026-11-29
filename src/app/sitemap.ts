@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url("/custom-cabinets"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: url("/builders"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: url("/faq"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: url("/privacy"), lastModified: now, changeFrequency: "yearly", priority: 0.2 },
     { url: url("/projects"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: url("/resources"), lastModified: now, changeFrequency: "weekly", priority: 0.6 },
   ];
