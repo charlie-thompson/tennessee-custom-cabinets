@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s | Tennessee Custom Cabinets",
   },
   description:
-    "Amish-built, all-wood luxury custom cabinets for Franklin, Leiper's Fork, Brentwood and Williamson County homes. Inset, furniture-grade, installed.",
+    "Amish-built, all-wood luxury custom cabinets for Franklin, Leiper's Fork, Brentwood and Williamson County homes. Inset, furniture-grade, made in the USA.",
   keywords: [
     "luxury custom cabinets Franklin TN",
     "custom cabinets Franklin TN",

@@ -15,11 +15,9 @@ const NAV_LINKS: NavItem[] = [
   {
     label: "Services",
     href: "/services",
-    children: [
-      { label: "Our Collections", href: "/collections" },
-      ...services.map((s) => ({ label: s.name, href: `/services/${s.slug}` })),
-    ],
+    children: services.map((s) => ({ label: s.name, href: `/services/${s.slug}` })),
   },
+  { label: "Collections", href: "/collections" },
   {
     label: "Areas",
     href: "/custom-cabinets",

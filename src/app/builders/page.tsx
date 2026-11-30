@@ -37,7 +37,7 @@ const STEPS = [
   },
   {
     title: "Deliver and install",
-    body: "Delivery and professional installation are scheduled around the other trades, with one point of contact keeping your superintendent informed through the final walkthrough.",
+    body: "Delivery is scheduled around the other trades. Our crew can install for an additional charge, or your own team can, with one point of contact keeping your superintendent informed either way.",
   },
 ];
 
@@ -83,8 +83,7 @@ export default function BuildersPage() {
             </P>
             <P>
               For spec homes and projects with a set cabinet budget, our Select Semi-Custom collection offers all-wood,
-              American-made cabinetry in a curated range of styles and finishes, with the same design support and
-              installation.{" "}
+              American-made cabinetry in a curated range of styles and finishes, with the same design support.{" "}
               <a href="/collections" className="tcc-link">
                 Compare our collections
               </a>

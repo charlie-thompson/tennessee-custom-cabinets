@@ -87,7 +87,7 @@ export const business = {
     hardware: ["Blum soft-close hinges", "Blumotion drawer slides"],
     finishes: "Unlimited finishes",
     designQuoteTurnaround: "5–7 business days",
-    installation: "Professional installation included in our process",
+    installation: "Professional installation available for an additional charge",
     consultation: "Free in-home consultation",
   },
 

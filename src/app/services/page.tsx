@@ -18,7 +18,7 @@ export default function ServicesPage() {
       <PageHero
         eyebrow="Services"
         title="Custom Cabinetry for Every Room"
-        intro="Amish-built, all-wood cabinetry with inset and furniture-grade detail, designed with you and installed by professionals."
+        intro="Amish-built, all-wood cabinetry with inset and furniture-grade detail, designed with you, with professional installation available."
         image="/images/projects/kitchen-05.JPG"
         imageAlt="Kitchen with light stained shaker cabinets, glass-front uppers and black and brass range hood"
         crumbs={[{ name: "Services", href: "/services" }]}

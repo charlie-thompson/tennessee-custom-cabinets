@@ -56,7 +56,7 @@ export const services: Service[] = [
         heading: "Designed with you, and with your builder",
         paragraphs: [
           "Every project begins with a free in-home consultation. We measure the space, talk through how you use the kitchen, and look at what is working and what is not. If you are building, we are glad to sit down with your builder, architect or interior designer and work from the plans.",
-          `From there our team drafts a detailed layout and an itemized quote, typically within ${f.designQuoteTurnaround}. You will see door styles, finish samples and storage options before anything is built. Once the design is approved, the cabinetry is built and installed by professionals, with a final walkthrough at the end.`,
+          `From there our team drafts a detailed layout and an itemized quote, typically within ${f.designQuoteTurnaround}. You will see door styles, finish samples and storage options before anything is built. Once the design is approved, the cabinetry is built. Installation is priced separately: our team can install your cabinets, or your builder or installer can.`,
         ],
       },
       {
@@ -78,7 +78,7 @@ export const services: Service[] = [
       },
       {
         q: "How long does a custom kitchen take?",
-        a: `Design and quote typically take ${f.designQuoteTurnaround}. After you approve the design, production takes ${business.leadTime.production}, followed by professional installation.`,
+        a: `Design and quote typically take ${f.designQuoteTurnaround}. After you approve the design, production takes ${business.leadTime.production}. Installation is priced separately if you'd like our team to handle it.`,
       },
     ],
   },
@@ -121,7 +121,7 @@ export const services: Service[] = [
       {
         heading: "How the process works",
         paragraphs: [
-          `It starts with a free in-home consultation to measure and talk through the room. Our team then delivers a detailed layout and itemized quote, typically within ${f.designQuoteTurnaround}. After approval, your vanities are built and installed by professionals. We work directly with homeowners and alongside builders, plumbers and tile installers on new construction and remodels.`,
+          `It starts with a free in-home consultation to measure and talk through the room. Our team then delivers a detailed layout and itemized quote, typically within ${f.designQuoteTurnaround}. After approval, your vanities are built. Installation is priced separately: our team can install your cabinets, or your builder or installer can. We work directly with homeowners and alongside builders, plumbers and tile installers on new construction and remodels.`,
         ],
       },
     ],
@@ -174,7 +174,7 @@ export const services: Service[] = [
         heading: "For new builds and existing homes",
         paragraphs: [
           "On new custom homes, the best results come from getting involved before drywall, so blocking, outlets and lighting land where the cabinetry needs them. We work with builders and designers to make that happen. In existing homes we can transform a builder-grade closet with cabinetry fitted to the existing walls and ceiling.",
-          `As with every project, you start with a free in-home consultation and receive a detailed layout and itemized quote, typically within ${f.designQuoteTurnaround}. Installation is handled by professionals.`,
+          `As with every project, you start with a free in-home consultation and receive a detailed layout and itemized quote, typically within ${f.designQuoteTurnaround}. Installation is priced separately: our team can install your cabinets, or your builder or installer can.`,
         ],
       },
     ],
@@ -231,7 +231,7 @@ export const services: Service[] = [
         heading: "Home offices and other built-ins",
         paragraphs: [
           "We also build cabinetry for home offices, where furniture-grade construction shows most clearly. Inset doors, face frames scribed to the wall and finishes matched to the trim give built-ins the look of original architecture rather than an addition. If you have another built-in in mind, bring it to the consultation and we will talk through it.",
-          `Every built-in project starts with a free in-home consultation. You will receive a layout and itemized quote, typically within ${f.designQuoteTurnaround}, and installation is handled by professionals.`,
+          `Every built-in project starts with a free in-home consultation. You will receive a layout and itemized quote, typically within ${f.designQuoteTurnaround}, and installation is available for an additional charge.`,
         ],
       },
     ],
@@ -246,7 +246,7 @@ export const services: Service[] = [
       },
       {
         q: "Do you install built-ins?",
-        a: "Yes. Installation by our professionals is part of every project, from delivery through the final walkthrough.",
+        a: "Yes, for an additional charge. Our team can install your built-ins, or your builder or installer can.",
       },
     ],
   },

@@ -21,10 +21,10 @@ const STEPS = [
   },
   {
     number: "03",
-    title: "Build & Expert Installation",
+    title: "Build, Deliver & Install",
     timing: null,
     description:
-      "Made in the USA, installed by professionals. We handle everything from delivery to final walkthrough, on schedule, every time.",
+      "Made in the USA and delivered on schedule. Need installation? Our crew can install for an additional charge, or your builder or installer can.",
     dark: false,
   },
 ];

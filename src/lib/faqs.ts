@@ -13,7 +13,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "What is your lead time for custom cabinets?",
-    a: `After the free in-home consultation, we deliver a design and itemized quote in ${b.facts.designQuoteTurnaround}. Once you approve the design, production takes ${b.leadTime.production}, followed by professional installation.`,
+    a: `After the free in-home consultation, we deliver a design and itemized quote in ${b.facts.designQuoteTurnaround}. Once you approve the design, production takes ${b.leadTime.production}. Installation, if you'd like us to handle it, is scheduled after delivery.`,
   },
   {
     q: "What is the difference between Amish-built and stock cabinets?",
@@ -21,15 +21,15 @@ export const faqs: Faq[] = [
   },
   {
     q: "What does \"all-wood\" cabinet construction mean?",
-    a: "It means the cabinet boxes, shelves, drawers and doors are made from wood, with no particle board. All-wood cabinets hold screws and hinges better, resist sagging and stand up to moisture far better than particle board. Every cabinet we install, in both our Signature Custom and Select Semi-Custom collections, uses all-wood construction.",
+    a: "It means the cabinet boxes, shelves, drawers and doors are made from wood, with no particle board. All-wood cabinets hold screws and hinges better, resist sagging and stand up to moisture far better than particle board. Every cabinet we sell, in both our Signature Custom and Select Semi-Custom collections, uses all-wood construction.",
   },
   {
     q: "Do you offer a more affordable option than fully custom cabinets?",
-    a: "Yes. Our Select Semi-Custom collection is all-wood and American-made, with a curated range of door styles, finishes and sizes, at a more accessible price than our Amish-built Signature Custom collection. Both are designed and installed by our team. See our collections page for a side-by-side comparison.",
+    a: "Yes. Our Select Semi-Custom collection is all-wood and American-made, with a curated range of door styles, finishes and sizes, at a more accessible price than our Amish-built Signature Custom collection. Both include our design help. See our collections page for a side-by-side comparison.",
   },
   {
-    q: "Do you install the cabinets?",
-    a: "Yes. Professional installation is part of every project, from delivery through the final walkthrough. We also coordinate installation with builders and other trades on new construction.",
+    q: "Is installation included?",
+    a: "No. Installation is a separate charge, so you can choose what works for your project. Our team can install your cabinets, or your builder or your own installer can. On new construction we coordinate with the builder and other trades either way.",
   },
   {
     q: "What areas do you serve?",
@@ -52,8 +52,8 @@ export const collectionFaqs: Faq[] = [
     a: "Yes. Both collections use all-wood construction with no particle board, soft-close doors and drawers, and are made in the USA.",
   },
   {
-    q: "Do both collections include design and installation?",
-    a: "Yes. Whichever collection you choose, our team handles the free in-home consultation, design, delivery and professional installation.",
+    q: "Do both collections include design help?",
+    a: "Yes. Whichever collection you choose, you get the free in-home consultation and a detailed design and itemized quote from our team. Installation is a separate charge for both: we can install, or your builder or installer can.",
   },
   {
     q: "How do I know which collection is right for my project?",

@@ -117,7 +117,7 @@ export default function CraftStory() {
                 marginBottom: "2.5rem",
               }}
             >
-              Every cabinet we install is all-wood and American-made, with a
+              Every cabinet we offer is all-wood and American-made, with a
               finish that will outlast the trends. No compromises on materials.
               No shortcuts in construction.
             </motion.p>

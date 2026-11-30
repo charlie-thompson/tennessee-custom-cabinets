@@ -61,7 +61,7 @@ export const cities: City[] = [
       {
         heading: "Starting your Franklin project",
         paragraphs: [
-          `Every project starts with a free in-home consultation. We come to your Franklin home, take precise measurements and talk through how you want the space to work. Our team then delivers a detailed layout and itemized quote, typically within ${QUOTE}. After approval, your cabinetry is built from all-wood construction and installed by professionals.`,
+          `Every project starts with a free in-home consultation. We come to your Franklin home, take precise measurements and talk through how you want the space to work. Our team then delivers a detailed layout and itemized quote, typically within ${QUOTE}. After approval, your cabinetry is built from all-wood construction. Installation is priced separately: our team can install your cabinets, or your builder or installer can.`,
         ],
       },
     ],
@@ -155,7 +155,7 @@ export const cities: City[] = [
         heading: "New construction, coordinated",
         paragraphs: [
           "New construction means timing matters. We work alongside custom home builders, architects and interior designers, reviewing plans early so appliance specifications, lighting and plumbing line up with the cabinetry. Where a community has an architectural or design review process, that is between the owner, builder and community; our role is to deliver cabinetry that fits the approved plans and the schedule.",
-          "One point of contact keeps the builder informed from design approval through delivery and installation.",
+          "One point of contact keeps the builder informed from design approval through delivery.",
         ],
       },
       {
@@ -171,7 +171,7 @@ export const cities: City[] = [
     faqs: [
       {
         q: "Do you work with builders in College Grove?",
-        a: "Yes. We coordinate directly with custom home builders and designers on new construction, from plans through installation.",
+        a: "Yes. We coordinate directly with custom home builders and designers on new construction, from plans through delivery, and our crew can install for an additional charge.",
       },
       {
         q: "Are you affiliated with The Grove or Troubadour?",
@@ -211,7 +211,7 @@ export const cities: City[] = [
       {
         heading: "How we work in Brentwood",
         paragraphs: [
-          `We start with a free in-home consultation, then deliver a detailed layout and itemized quote, typically within ${QUOTE}. Your cabinetry is built and installed by professionals. If you are working with a designer or contractor on a larger renovation, we coordinate with them directly.`,
+          `We start with a free in-home consultation, then deliver a detailed layout and itemized quote, typically within ${QUOTE}. Your cabinetry is built from all-wood construction. Installation is priced separately: our team can install your cabinets, or your builder or installer can. If you are working with a designer or contractor on a larger renovation, we coordinate with them directly.`,
         ],
       },
     ],
@@ -261,7 +261,7 @@ export const cities: City[] = [
       {
         heading: "The process",
         paragraphs: [
-          `It begins with a free in-home consultation. You will receive a detailed layout and itemized quote, typically within ${QUOTE}, and your cabinetry is built and installed by professionals.`,
+          `It begins with a free in-home consultation. You will receive a detailed layout and itemized quote, typically within ${QUOTE}, and your cabinetry is built from all-wood construction. Installation is priced separately: our team can install your cabinets, or your builder or installer can.`,
         ],
       },
     ],
@@ -412,7 +412,7 @@ export const cities: City[] = [
       {
         heading: "How to start",
         paragraphs: [
-          `Request a free in-home consultation. We will measure your Nolensville home, talk through how you use the space and deliver a detailed layout and itemized quote, typically within ${QUOTE}. Your cabinetry is built from all-wood construction and installed by professionals.`,
+          `Request a free in-home consultation. We will measure your Nolensville home, talk through how you use the space and deliver a detailed layout and itemized quote, typically within ${QUOTE}. Your cabinetry is built from all-wood construction. Installation is priced separately: our team can install your cabinets, or your builder or installer can.`,
         ],
       },
     ],

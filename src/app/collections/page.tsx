@@ -8,7 +8,7 @@ import { collectionFaqs } from "@/lib/faqs";
 export const metadata: Metadata = {
   title: { absolute: "Custom and Semi-Custom Cabinet Collections | Tennessee Custom Cabinets" },
   description:
-    "Two all-wood, American-made cabinet collections: Amish-built Signature Custom, and Select Semi-Custom at a more accessible price. Designed and installed in Williamson County.",
+    "Two all-wood, American-made cabinet collections: Amish-built Signature Custom, and Select Semi-Custom at a more accessible price. Designed for Williamson County homes.",
   alternates: { canonical: "/collections" },
 };
 
@@ -18,7 +18,7 @@ export default function CollectionsPage() {
       <PageHero
         eyebrow="Our Collections"
         title="Two Collections. One Standard."
-        intro="Every cabinet we install is all-wood and American-made, designed with you and installed by our team. Choose the collection that fits your project and your budget."
+        intro="Every cabinet we offer is all-wood and American-made and designed with you. Choose the collection that fits your project and your budget."
         image="/images/projects/kitchen-02.JPG"
         imageAlt="Kitchen with white painted perimeter cabinets, stained wood island with wine cubbies and copper range hood"
         crumbs={[{ name: "Collections", href: "/collections" }]}

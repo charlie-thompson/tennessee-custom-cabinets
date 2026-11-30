@@ -31,7 +31,7 @@ export const collections: Collection[] = [
     short: "Select",
     tagline: "All-wood. American-made. More accessible.",
     description:
-      "Built in the USA from all-wood construction, with a curated range of door styles, finishes and cabinet sizes that can be adjusted to fit your space. The same design, delivery and installation from our team, at a more accessible price.",
+      "Built in the USA from all-wood construction, with a curated range of door styles, finishes and cabinet sizes that can be adjusted to fit your space. The same design help from our team, at a more accessible price.",
     bestFor: "Kitchens, baths and laundry rooms where quality matters and the budget is set.",
   },
 ];
@@ -46,7 +46,8 @@ export const comparison: { label: string; signature: string; select: string }[] 
   { label: "Production lead time", signature: business.leadTime.signature, select: business.leadTime.select },
   { label: "Finishes", signature: "Unlimited", select: "Curated paints and stains" },
   { label: "Soft-close doors and drawers", signature: "Yes", select: "Yes" },
-  { label: "Design, delivery and installation by our team", signature: "Yes", select: "Yes" },
+  { label: "Free consultation and design", signature: "Yes", select: "Yes" },
+  { label: "Installation", signature: "Available, priced separately", select: "Available, priced separately" },
   { label: "Price", signature: "Premium", select: "More accessible" },
 ];
 
