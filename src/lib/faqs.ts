@@ -28,6 +28,10 @@ export const faqs: Faq[] = [
     a: "Yes. Our Select Semi-Custom collection is all-wood and American-made, with a curated range of door styles, finishes and sizes, at a more accessible price than our Amish-built Signature Custom collection. Both include our design help. See our collections page for a side-by-side comparison.",
   },
   {
+    q: "Do your cabinets come with a warranty?",
+    a: "Yes. Both our Signature Custom and Select Semi-Custom collections are backed by a limited lifetime manufacturer's warranty. We'll walk you through the coverage details with your quote.",
+  },
+  {
     q: "Is installation included?",
     a: "No. Installation is a separate charge, so you can choose what works for your project. Our team can install your cabinets, or your builder or your own installer can. On new construction we coordinate with the builder and other trades either way.",
   },
@@ -49,7 +53,7 @@ export const collectionFaqs: Faq[] = [
   },
   {
     q: "Is the Select collection still all-wood?",
-    a: "Yes. Both collections use all-wood construction with no particle board, soft-close doors and drawers, and are made in the USA.",
+    a: "Yes. Both collections use all-wood construction with no particle board, soft-close doors and drawers, are made in the USA, and are backed by a limited lifetime manufacturer's warranty.",
   },
   {
     q: "Do both collections include design help?",

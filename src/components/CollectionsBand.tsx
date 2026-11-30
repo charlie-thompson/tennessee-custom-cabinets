@@ -9,7 +9,7 @@ export default function CollectionsBand() {
         <Eyebrow>Our Collections</Eyebrow>
         <H2>Two collections. One standard.</H2>
         <P>
-          Every cabinet we offer is all-wood and American-made. Choose fully custom Amish craftsmanship, or a
+          Every cabinet we offer is all-wood, American-made and backed by a limited lifetime warranty. Choose fully custom Amish craftsmanship, or a
           semi-custom collection at a more accessible price.
         </P>
       </div>

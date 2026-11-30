@@ -89,6 +89,8 @@ export const business = {
     designQuoteTurnaround: "5–7 business days",
     installation: "Professional installation available for an additional charge",
     consultation: "Free in-home consultation",
+    // Confirmed by Sandy (Nov 2026): both collections carry a limited lifetime manufacturer warranty.
+    warranty: "Limited lifetime warranty",
   },
 
   /** No dollar figures are published. Every project is quoted after a free in-home consultation. */

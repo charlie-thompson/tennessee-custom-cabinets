@@ -10,6 +10,8 @@ const SPECS = [
   "Blumotion drawer slides",
   "Unlimited finishes",
   "Middle Tennessee service area",
+  "Limited lifetime warranty",
+  "Made in the USA",
 ];
 
 

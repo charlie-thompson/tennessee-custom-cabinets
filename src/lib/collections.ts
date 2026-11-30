@@ -46,6 +46,7 @@ export const comparison: { label: string; signature: string; select: string }[] 
   { label: "Production lead time", signature: business.leadTime.signature, select: business.leadTime.select },
   { label: "Finishes", signature: "Unlimited", select: "Curated paints and stains" },
   { label: "Soft-close doors and drawers", signature: "Yes", select: "Yes" },
+  { label: "Limited lifetime warranty", signature: "Yes", select: "Yes" },
   { label: "Free consultation and design", signature: "Yes", select: "Yes" },
   { label: "Installation", signature: "Available, priced separately", select: "Available, priced separately" },
   { label: "Price", signature: "Premium", select: "More accessible" },
