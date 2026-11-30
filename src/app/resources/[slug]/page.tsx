@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { articles, getArticleBySlug, type ArticleSection } from '@/lib/articles'
 import { notFound } from 'next/navigation'
 import JsonLd from '@/components/JsonLd'
+import FaqList from '@/components/site/FaqList'
 import { business, SITE_URL } from '@/lib/business'
 
 interface PageProps {
@@ -334,6 +335,14 @@ export default async function ArticlePage({ params }: PageProps) {
           {article.content.map((section, index) => (
             <ArticleContent key={index} section={section} index={index} />
           ))}
+          {article.faqs && article.faqs.length > 0 && (
+            <section style={{ marginTop: '56px' }}>
+              <h2 style={{ fontFamily: 'var(--font-serif)', fontWeight: 300, fontSize: '2rem', color: 'var(--charcoal)', marginBottom: '1.25rem' }}>
+                Frequently Asked Questions
+              </h2>
+              <FaqList faqs={article.faqs} />
+            </section>
+          )}
         </article>
 
         {/* ── Related Articles ── */}

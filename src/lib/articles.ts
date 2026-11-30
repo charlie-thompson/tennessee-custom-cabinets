@@ -12,6 +12,8 @@ export interface Article {
   category: string
   keywords: string[]
   content: ArticleSection[]
+  /** Optional FAQ block shown at the end of the article, with FAQPage schema (AEO). */
+  faqs?: { q: string; a: string }[]
 }
 
 export interface ArticleSection {
