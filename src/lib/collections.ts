@@ -1,3 +1,5 @@
+import { business } from "./business";
+
 /**
  * TCC sells two cabinet collections. Supplier names are never shown on the site.
  * - Signature Custom: Amish-built, fully custom.
@@ -41,6 +43,7 @@ export const comparison: { label: string; signature: string; select: string }[] 
   { label: "Made in", signature: "USA", select: "USA" },
   { label: "Sizing", signature: "Built to any dimension", select: "Standard sizes, adjusted to fit" },
   { label: "Door styles", signature: "Inset, overlay or fully custom", select: "Curated selection of popular styles" },
+  { label: "Production lead time", signature: business.leadTime.signature, select: business.leadTime.select },
   { label: "Finishes", signature: "Unlimited", select: "Curated paints and stains" },
   { label: "Soft-close doors and drawers", signature: "Yes", select: "Yes" },
   { label: "Design, delivery and installation by our team", signature: "Yes", select: "Yes" },

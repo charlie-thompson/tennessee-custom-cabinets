@@ -33,7 +33,7 @@ const STEPS = [
   },
   {
     title: "Field verify and build",
-    body: `Once the design is approved and the site is ready, we verify dimensions in the field and build. Production is ${business.leadTime.production} after approval, so we plan the start date around your drywall and trim schedule.`,
+    body: `Once the design is approved and the site is ready, we verify dimensions in the field and build. After approval, production takes ${business.leadTime.production}, so we plan the start date around your drywall and trim schedule.`,
   },
   {
     title: "Deliver and install",

@@ -97,9 +97,11 @@ export const business = {
     costDrivers: ["size and layout", "wood", "door style", "finish", "inset vs overlay construction", "hardware"],
   },
   leadTime: {
-    // PENDING owner confirmation.
-    production: "typically about 6 weeks",
-    confirmed: false,
+    // Confirmed by Scott (Nov 2026): Graber ~11 weeks, Kith 5-6 weeks.
+    production: "about 11 weeks for Signature Custom and 5 to 6 weeks for Select Semi-Custom",
+    signature: "about 11 weeks",
+    select: "5 to 6 weeks",
+    confirmed: true,
   },
   /** Do not list specific species; chosen per project. */
   materials: "All-wood construction, fully custom. Wood species, door style and finish are chosen per project.",

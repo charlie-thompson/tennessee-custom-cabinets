@@ -13,7 +13,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "What is your lead time for custom cabinets?",
-    a: `After the free in-home consultation, we deliver a design and itemized quote in ${b.facts.designQuoteTurnaround}. Once you approve the design, production is ${b.leadTime.production}, followed by professional installation.`,
+    a: `After the free in-home consultation, we deliver a design and itemized quote in ${b.facts.designQuoteTurnaround}. Once you approve the design, production takes ${b.leadTime.production}, followed by professional installation.`,
   },
   {
     q: "What is the difference between Amish-built and stock cabinets?",
