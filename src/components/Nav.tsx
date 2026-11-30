@@ -63,6 +63,10 @@ export default function Nav() {
       <style>{`
         .mobile-only { display: none !important; }
         @media (max-width: 768px) { .mobile-only { display: flex !important; } }
+        .tcc-desk-nav { gap: 2.5rem; white-space: nowrap; }
+        @media (max-width: 1180px) { .tcc-desk-nav { gap: 1.25rem; } .tcc-desk-nav a, .tcc-desk-nav button { font-size: 0.66rem !important; letter-spacing: 0.1em !important; } }
+        @media (max-width: 960px) { .tcc-desk-nav { gap: 0.9rem; } .tcc-nav-logo img { width: 130px !important; height: auto !important; } .tcc-nav-inner { padding: 0 1.25rem !important; } .tcc-desk-nav .tcc-nav-cta { padding: 0.5rem 0.75rem !important; } }
+        @media (max-width: 880px) { .tcc-desk-nav .tcc-nav-cta { display: none !important; } }
       `}</style>
       <nav
         className="fixed top-0 left-0 right-0 z-50"
@@ -73,11 +77,12 @@ export default function Nav() {
           transition: "background-color 0.4s ease, backdrop-filter 0.4s ease",
         }}
       >
-        <div
+        <div className="tcc-nav-inner"
           style={{
             maxWidth: "1400px",
             margin: "0 auto",
             padding: "0 2.5rem",
+            gap: "1rem",
             height: "80px",
             display: "flex",
             alignItems: "center",
@@ -85,7 +90,7 @@ export default function Nav() {
           }}
         >
           {/* Logo */}
-          <Link href="/" style={{ display: "flex" }}>
+          <Link href="/" className="tcc-nav-logo" style={{ display: "flex", flexShrink: 0 }}>
             <Image
               src="/TN-custom-cabinets-logo.PNG"
               alt="Tennessee Custom Cabinets"
@@ -98,8 +103,8 @@ export default function Nav() {
 
           {/* Desktop nav */}
           <div
-            className="hidden md:flex"
-            style={{ alignItems: "center", gap: "2.5rem" }}
+            className="hidden md:flex tcc-desk-nav"
+            style={{ alignItems: "center" }}
           >
             {NAV_LINKS.map((link) =>
               link.children ? (
@@ -305,6 +310,7 @@ function ConsultationCTA({ onClick }: { onClick: () => void }) {
   return (
     <button
       onClick={onClick}
+      className="tcc-nav-cta"
       style={{
         background: "transparent",
         cursor: "pointer",
