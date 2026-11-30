@@ -79,7 +79,7 @@ export default function Footer() {
                 maxWidth: "240px",
               }}
             >
-              Handcrafted cabinetry built by hand in the USA.
+              All-wood cabinetry, made in the USA.
             </p>
 
             {/* NAP: must match business.ts exactly */}
@@ -309,7 +309,7 @@ export default function Footer() {
             margin: 0,
           }}
         >
-          Handcrafted in the USA
+          Made in the USA
         </p>
       </div>
     </footer>

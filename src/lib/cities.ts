@@ -61,7 +61,7 @@ export const cities: City[] = [
       {
         heading: "Starting your Franklin project",
         paragraphs: [
-          `Every project starts with a free in-home consultation. We come to your Franklin home, take precise measurements and talk through how you want the space to work. Our team then delivers a detailed layout and itemized quote, typically within ${QUOTE}. After approval, your cabinetry is built by hand from solid wood and installed by professionals.`,
+          `Every project starts with a free in-home consultation. We come to your Franklin home, take precise measurements and talk through how you want the space to work. Our team then delivers a detailed layout and itemized quote, typically within ${QUOTE}. After approval, your cabinetry is built from all-wood construction and installed by professionals.`,
         ],
       },
     ],
@@ -211,7 +211,7 @@ export const cities: City[] = [
       {
         heading: "How we work in Brentwood",
         paragraphs: [
-          `We start with a free in-home consultation, then deliver a detailed layout and itemized quote, typically within ${QUOTE}. Your cabinetry is built by hand and installed by professionals. If you are working with a designer or contractor on a larger renovation, we coordinate with them directly.`,
+          `We start with a free in-home consultation, then deliver a detailed layout and itemized quote, typically within ${QUOTE}. Your cabinetry is built and installed by professionals. If you are working with a designer or contractor on a larger renovation, we coordinate with them directly.`,
         ],
       },
     ],
@@ -261,7 +261,7 @@ export const cities: City[] = [
       {
         heading: "The process",
         paragraphs: [
-          `It begins with a free in-home consultation. You will receive a detailed layout and itemized quote, typically within ${QUOTE}, and your cabinetry is built by hand and installed by professionals.`,
+          `It begins with a free in-home consultation. You will receive a detailed layout and itemized quote, typically within ${QUOTE}, and your cabinetry is built and installed by professionals.`,
         ],
       },
     ],
@@ -412,7 +412,7 @@ export const cities: City[] = [
       {
         heading: "How to start",
         paragraphs: [
-          `Request a free in-home consultation. We will measure your Nolensville home, talk through how you use the space and deliver a detailed layout and itemized quote, typically within ${QUOTE}. Your cabinetry is built by hand from solid wood and installed by professionals.`,
+          `Request a free in-home consultation. We will measure your Nolensville home, talk through how you use the space and deliver a detailed layout and itemized quote, typically within ${QUOTE}. Your cabinetry is built from all-wood construction and installed by professionals.`,
         ],
       },
     ],

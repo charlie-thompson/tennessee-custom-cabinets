@@ -56,7 +56,7 @@ export const services: Service[] = [
         heading: "Designed with you, and with your builder",
         paragraphs: [
           "Every project begins with a free in-home consultation. We measure the space, talk through how you use the kitchen, and look at what is working and what is not. If you are building, we are glad to sit down with your builder, architect or interior designer and work from the plans.",
-          `From there our team drafts a detailed layout and an itemized quote, typically within ${f.designQuoteTurnaround}. You will see door styles, finish samples and storage options before anything is built. Once the design is approved, the cabinetry is built by hand and installed by professionals, with a final walkthrough at the end.`,
+          `From there our team drafts a detailed layout and an itemized quote, typically within ${f.designQuoteTurnaround}. You will see door styles, finish samples and storage options before anything is built. Once the design is approved, the cabinetry is built and installed by professionals, with a final walkthrough at the end.`,
         ],
       },
       {
@@ -91,7 +91,7 @@ export const services: Service[] = [
     h1: "Custom Bathroom Vanities",
     eyebrow: "Bathrooms",
     intro:
-      "Solid wood vanities, linen towers and makeup stations, built by hand for primary suites, guest baths and powder rooms.",
+      "All-wood vanities, linen towers and makeup stations for primary suites, guest baths and powder rooms.",
     heroImage: {
       src: "/images/projects/bathroom-02.JPG",
       alt: "Bathroom double vanity in light stained wood with inset doors and drawers, brass pulls and veined stone top",
@@ -121,7 +121,7 @@ export const services: Service[] = [
       {
         heading: "How the process works",
         paragraphs: [
-          `It starts with a free in-home consultation to measure and talk through the room. Our team then delivers a detailed layout and itemized quote, typically within ${f.designQuoteTurnaround}. After approval, your vanities are built by hand and installed by professionals. We work directly with homeowners and alongside builders, plumbers and tile installers on new construction and remodels.`,
+          `It starts with a free in-home consultation to measure and talk through the room. Our team then delivers a detailed layout and itemized quote, typically within ${f.designQuoteTurnaround}. After approval, your vanities are built and installed by professionals. We work directly with homeowners and alongside builders, plumbers and tile installers on new construction and remodels.`,
         ],
       },
     ],
@@ -202,7 +202,7 @@ export const services: Service[] = [
     h1: "Custom Built-Ins, Pantries, Laundry Rooms & Coffee Bars",
     eyebrow: "Built-Ins",
     intro:
-      "The rooms that make a house run: pantries, laundry and mudrooms, coffee bars and wine walls, all built by hand in solid wood.",
+      "The rooms that make a house run: pantries, laundry and mudrooms, coffee bars and wine walls, all in all-wood cabinetry.",
     heroImage: {
       src: "/images/projects/laundry-01.JPG",
       alt: "Laundry room with stained shaker cabinets to the ceiling, dark stone counter and sink, and washer and dryer",

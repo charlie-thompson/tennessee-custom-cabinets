@@ -24,7 +24,7 @@ const STEPS = [
     title: "Build & Expert Installation",
     timing: null,
     description:
-      "Handcrafted in the USA, installed by professionals. We handle everything from delivery to final walkthrough, on schedule, every time.",
+      "Made in the USA, installed by professionals. We handle everything from delivery to final walkthrough, on schedule, every time.",
     dark: false,
   },
 ];
