@@ -41,7 +41,7 @@ export const services: Service[] = [
       {
         heading: "A kitchen built like furniture",
         paragraphs: [
-          "The kitchen is the hardest-working room in the house, and it is the first place stock cabinetry shows its age. Doors sag, finishes chip at the edges, and particle board boxes swell around the sink. Our kitchens are built differently. Every cabinet is Amish-crafted from solid wood with all-wood construction throughout, so the boxes, shelves and drawers hold their shape for decades rather than years.",
+          "The kitchen is the hardest-working room in the house, and it is the first place stock cabinetry shows its age. Doors sag, finishes chip at the edges, and particle board boxes swell around the sink. Our kitchens are built differently. Our Signature Custom cabinets are Amish-crafted from solid wood, and both of our collections use all-wood construction throughout, so the boxes, shelves and drawers hold their shape for decades rather than years.",
           "That construction is what makes a furniture-grade kitchen possible. Islands can sit on turned legs, range walls can carry a full hood surround, and refrigerators and dishwashers can disappear behind matching panels. Each piece is built for your room rather than chosen from a catalog of standard widths, so filler strips and awkward gaps are designed out from the start.",
         ],
       },

@@ -9,7 +9,7 @@ const cityList = `${cities.slice(0, -1).join(", ")} and ${cities[cities.length -
 export const faqs: Faq[] = [
   {
     q: "How much do custom cabinets cost per linear foot in Nashville?",
-    a: `We do not price by the linear foot, because every project is truly custom. ${b.pricing.policy} Cost is driven by the size and layout of the room, the wood, the door style, the finish, inset versus overlay construction, and hardware. Your itemized quote typically follows within ${b.facts.designQuoteTurnaround}.`,
+    a: `We do not price by the linear foot, because every project is different. ${b.pricing.policy} Cost is driven by the size and layout of the room, the wood, the door style, the finish, inset versus overlay construction, and hardware. Your itemized quote typically follows within ${b.facts.designQuoteTurnaround}.`,
   },
   {
     q: "What is your lead time for custom cabinets?",
@@ -21,7 +21,11 @@ export const faqs: Faq[] = [
   },
   {
     q: "What does \"all-wood\" cabinet construction mean?",
-    a: "It means the cabinet boxes, shelves, drawers and doors are made from wood, with no particle board. All-wood cabinets hold screws and hinges better, resist sagging and stand up to moisture far better than particle board. Every cabinet we build uses all-wood construction.",
+    a: "It means the cabinet boxes, shelves, drawers and doors are made from wood, with no particle board. All-wood cabinets hold screws and hinges better, resist sagging and stand up to moisture far better than particle board. Every cabinet we install, in both our Signature Custom and Select Semi-Custom collections, uses all-wood construction.",
+  },
+  {
+    q: "Do you offer a more affordable option than fully custom cabinets?",
+    a: "Yes. Our Select Semi-Custom collection is all-wood and American-made, with a curated range of door styles, finishes and sizes, at a more accessible price than our Amish-built Signature Custom collection. Both are designed and installed by our team. See our collections page for a side-by-side comparison.",
   },
   {
     q: "Do you install the cabinets?",
@@ -34,5 +38,25 @@ export const faqs: Faq[] = [
   {
     q: "Do you work with builders and designers?",
     a: "Yes. Our trade program gives custom home builders, interior designers and architects trade pricing, a dedicated point of contact, design support and schedules coordinated with the build. Visit our builders page or contact our builder team to get started.",
+  },
+];
+
+/** FAQs for /collections. */
+export const collectionFaqs: Faq[] = [
+  {
+    q: "What is the difference between custom and semi-custom cabinets?",
+    a: "Custom cabinets are built from scratch to any dimension and any design. Semi-custom cabinets start from a set of standard sizes, door styles and finishes, then get adjusted to fit your space. Our Signature Custom collection is fully custom and Amish-built. Our Select Semi-Custom collection is semi-custom and built by American cabinetmakers.",
+  },
+  {
+    q: "Is the Select collection still all-wood?",
+    a: "Yes. Both collections use all-wood construction with no particle board, soft-close doors and drawers, and are made in the USA.",
+  },
+  {
+    q: "Do both collections include design and installation?",
+    a: "Yes. Whichever collection you choose, our team handles the free in-home consultation, design, delivery and professional installation.",
+  },
+  {
+    q: "How do I know which collection is right for my project?",
+    a: "If you want inset doors, unusual sizes or furniture-grade details like turned legs and hood surrounds, Signature Custom is the right fit. If you want quality all-wood cabinetry in popular styles at a set budget, Select Semi-Custom is a great choice. Many homeowners decide during the free consultation, after seeing both.",
   },
 ];

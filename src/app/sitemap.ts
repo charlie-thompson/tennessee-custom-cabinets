@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     { url: url("/"), lastModified: now, changeFrequency: "monthly", priority: 1 },
     { url: url("/services"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: url("/collections"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: url("/custom-cabinets"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: url("/builders"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: url("/faq"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },

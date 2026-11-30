@@ -12,6 +12,8 @@ interface LeadPayload {
   style: string;
   timeline: string;
   budget: string;
+  /** "Signature Custom", "Select Semi-Custom" or "Not sure, help me decide". */
+  collection?: string;
   message: string;
   /** "builder" for trade inquiries from /builders; defaults to the homeowner quiz. */
   source?: "consultation" | "builder";
@@ -161,6 +163,7 @@ async function sendNotification(data: LeadPayload, isBuilder: boolean, hubspot: 
         ["Style", data.style],
         ["Timeline", data.timeline],
         ["Budget", data.budget],
+        ["Collection", data.collection],
         ["Zip", data.zip],
         ["Message", data.message],
         ...attributionLines(data.attribution).map((l): [string, unknown] => ["Tracking", l]),
@@ -178,7 +181,7 @@ async function sendNotification(data: LeadPayload, isBuilder: boolean, hubspot: 
     .join("")}</table>`;
 
   const subject = `${hubspot.ok ? (hubspot.warning ? "[HubSpot partial] " : "") : "[HubSpot FAILED] "}New ${isBuilder ? "Trade Inquiry" : "Lead"}: ${data.firstName} ${data.lastName}${
-    isBuilder ? ` - ${data.company ?? ""}` : ` - ${data.roomType} (${data.budget}, ${data.zip ?? "no zip"})`
+    isBuilder ? ` - ${data.company ?? ""}` : ` - ${data.roomType} (${data.budget}${data.collection ? `, ${data.collection}` : ""}, ${data.zip ?? "no zip"})`
   } [${clean(data.attribution?.channel) || "unknown source"}]`;
 
   try {
@@ -229,7 +232,12 @@ export async function POST(request: Request) {
       ]
         .filter(Boolean)
         .join("\n")
-    : [data.zip ? `Zip: ${data.zip}` : "", data.message || ""].filter(Boolean).join("\n");
+    : [
+        // No room for another custom property on HubSpot free, so collection goes in the message.
+        data.collection ? `Collection: ${clean(data.collection)}` : "",
+        data.zip ? `Zip: ${data.zip}` : "",
+        data.message || "",
+      ].filter(Boolean).join("\n");
   const fullMessage = [message, "", ...attributionLines(data.attribution)].join("\n").trim();
 
   const hubspot = await submitToHubSpot(data, isBuilder, fullMessage);

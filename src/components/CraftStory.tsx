@@ -117,7 +117,7 @@ export default function CraftStory() {
                 marginBottom: "2.5rem",
               }}
             >
-              Every cabinet we build starts with solid wood and ends with a
+              Every cabinet we install is all-wood and American-made, with a
               finish that will outlast the trends. No compromises on materials.
               No shortcuts in construction.
             </motion.p>

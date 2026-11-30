@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, CheckCircle } from "lucide-react";
 import { business } from "@/lib/business";
 import { getAttribution, pushLeadEvent } from "@/lib/attribution";
+import { COLLECTION_HELP, SELECT_BUDGET } from "@/lib/collections";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -14,6 +15,7 @@ interface QuizData {
   style: string;
   timeline: string;
   budget: string;
+  collection: string;
   firstName: string;
   lastName: string;
   email: string;
@@ -23,7 +25,7 @@ interface QuizData {
 }
 
 const EMPTY: QuizData = {
-  roomType: "", style: "", timeline: "", budget: "",
+  roomType: "", style: "", timeline: "", budget: "", collection: "",
   firstName: "", lastName: "", email: "", phone: "", zip: "", message: "",
 };
 
@@ -79,16 +81,29 @@ const STEP_4 = {
   ],
 };
 
+const STEP_5 = {
+  question: "Which collection fits your project?",
+  field: "collection" as const,
+  cols: 1,
+  options: [
+    { label: "Signature Custom", sub: "Amish-built and fully custom: any size, inset doors, unlimited finishes" },
+    { label: "Select Semi-Custom", sub: "All-wood and American-made, curated styles at a more accessible price" },
+    { label: COLLECTION_HELP, sub: "We'll walk you through both at your free consultation" },
+  ],
+};
+
 // ─── Sub-components ───────────────────────────────────────────────────────────
 
 function OptionCard({
   label,
   emoji,
+  sub,
   isSelected,
   onClick,
 }: {
   label: string;
   emoji?: string;
+  sub?: string;
   isSelected: boolean;
   onClick: () => void;
 }) {
@@ -102,7 +117,7 @@ function OptionCard({
       onMouseLeave={() => setHovered(false)}
       style={{
         display: "flex",
-        flexDirection: emoji ? "column" : "row",
+        flexDirection: emoji || sub ? "column" : "row",
         alignItems: "center",
         justifyContent: "center",
         padding: emoji ? "1.5rem 1rem" : "1.1rem 1.5rem",
@@ -115,7 +130,7 @@ function OptionCard({
         cursor: "pointer",
         transition: "border-color 0.2s ease, background-color 0.2s ease",
         textAlign: "center",
-        gap: emoji ? "0.6rem" : 0,
+        gap: emoji ? "0.6rem" : sub ? "0.35rem" : 0,
         width: "100%",
       }}
     >
@@ -135,6 +150,19 @@ function OptionCard({
       >
         {label}
       </span>
+      {sub && (
+        <span
+          style={{
+            fontFamily: "var(--font-sans)",
+            fontSize: "0.78rem",
+            fontWeight: 300,
+            color: "rgba(255,255,255,0.55)",
+            lineHeight: 1.5,
+          }}
+        >
+          {sub}
+        </span>
+      )}
     </button>
   );
 }
@@ -208,17 +236,33 @@ export default function LeadQuiz() {
   const [loading, setLoading] = useState(false);
   const [formError, setFormError] = useState("");
 
-  const totalSteps = 5;
+  // "Under $50k" skips the collection question and routes the lead to Select.
+  const skipCollection = quizData.budget === SELECT_BUDGET;
+  const CONTACT_STEP = 6;
+  const totalSteps = skipCollection ? 5 : 6;
+  const displayStep = skipCollection && step === CONTACT_STEP ? 5 : step;
 
   const set = (field: keyof QuizData) => (value: string) =>
     setQuizData((prev) => ({ ...prev, [field]: value }));
 
   const select = (field: keyof QuizData, value: string) => {
+    if (field === "budget") {
+      const toSelect = value === SELECT_BUDGET;
+      setQuizData((prev) => ({
+        ...prev,
+        budget: value,
+        // Clear a collection auto-set by an earlier "Under $50k" answer.
+        collection: toSelect ? "Select Semi-Custom" : prev.budget === SELECT_BUDGET ? "" : prev.collection,
+      }));
+      setTimeout(() => setStep(toSelect ? CONTACT_STEP : 5), 320);
+      return;
+    }
     setQuizData((prev) => ({ ...prev, [field]: value }));
     setTimeout(() => setStep((s) => s + 1), 320);
   };
 
-  const goBack = () => setStep((s) => Math.max(1, s - 1));
+  const goBack = () =>
+    setStep((s) => (s === CONTACT_STEP && skipCollection ? 4 : Math.max(1, s - 1)));
 
   const isFormValid = () => {
     const { firstName, lastName, email, phone, zip } = quizData;
@@ -260,7 +304,7 @@ export default function LeadQuiz() {
   // ── Step renderers ─────────────────────────────────────────────────────────
 
   const renderOptions = (
-    config: typeof STEP_1 | typeof STEP_2 | typeof STEP_3 | typeof STEP_4
+    config: typeof STEP_1 | typeof STEP_2 | typeof STEP_3 | typeof STEP_4 | typeof STEP_5
   ) => (
     <div>
       <h3
@@ -276,13 +320,14 @@ export default function LeadQuiz() {
         {config.question}
       </h3>
       <div
-        className={`grid gap-3 ${config.cols === 3 ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-1 sm:grid-cols-2"}`}
+        className={`grid gap-3 ${config.cols === 3 ? "grid-cols-2 sm:grid-cols-3" : config.cols === 1 ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2"}`}
       >
         {config.options.map((opt) => (
           <OptionCard
             key={opt.label}
             label={opt.label}
             emoji={"emoji" in opt ? opt.emoji : undefined}
+            sub={"sub" in opt ? opt.sub : undefined}
             isSelected={quizData[config.field] === opt.label}
             onClick={() => select(config.field, opt.label)}
           />
@@ -443,7 +488,8 @@ export default function LeadQuiz() {
       case 2: return renderOptions(STEP_2);
       case 3: return renderOptions(STEP_3);
       case 4: return renderOptions(STEP_4);
-      case 5: return renderContactForm();
+      case 5: return renderOptions(STEP_5);
+      case 6: return renderContactForm();
       default: return null;
     }
   };
@@ -523,7 +569,7 @@ export default function LeadQuiz() {
                 <div
                   style={{
                     height: "100%",
-                    width: `${(step / totalSteps) * 100}%`,
+                    width: `${(displayStep / totalSteps) * 100}%`,
                     backgroundColor: "var(--brass)",
                     transition: "width 0.4s ease",
                   }}
@@ -575,7 +621,7 @@ export default function LeadQuiz() {
                     textTransform: "uppercase",
                   }}
                 >
-                  Step {step} of {totalSteps}
+                  Step {displayStep} of {totalSteps}
                 </p>
               </div>
             </div>

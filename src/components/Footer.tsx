@@ -22,6 +22,7 @@ function useAnchorNav() {
 }
 
 const NAV_LINKS = [
+  { label: "Our Collections",   href: "/collections" },
   ...services.map((s) => ({ label: s.name, href: `/services/${s.slug}` })),
   { label: "Projects",          href: "/projects" },
   { label: "For Builders",      href: "/builders" },

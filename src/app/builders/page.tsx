@@ -9,7 +9,7 @@ import { services } from "@/lib/services";
 export const metadata: Metadata = {
   title: { absolute: "Trade Program for Builders | Tennessee Custom Cabinets" },
   description:
-    "Amish-built, all-wood custom cabinetry for custom home builders and designers in Franklin and Williamson County. Trade pricing, one point of contact, coordinated schedules.",
+    "Amish-built custom and all-wood semi-custom cabinetry for builders and designers in Franklin and Williamson County. Trade pricing, one point of contact, coordinated schedules.",
   alternates: { canonical: "/builders" },
 };
 
@@ -77,9 +77,18 @@ export default function BuildersPage() {
               is to make that part of the build predictable.
             </P>
             <P>
-              Every cabinet is Amish-crafted with all-wood construction, Blum soft-close hinges and Blumotion drawer
-              slides. Inset, furniture-grade detail and unlimited finishes mean the cabinetry can meet the standard
-              your clients expect in a luxury home.
+              Our Signature Custom collection is Amish-crafted with all-wood construction, Blum soft-close hinges and
+              Blumotion drawer slides. Inset, furniture-grade detail and unlimited finishes mean the cabinetry can meet
+              the standard your clients expect in a luxury home.
+            </P>
+            <P>
+              For spec homes and projects with a set cabinet budget, our Select Semi-Custom collection offers all-wood,
+              American-made cabinetry in a curated range of styles and finishes, with the same design support and
+              installation.{" "}
+              <a href="/collections" className="tcc-link">
+                Compare our collections
+              </a>
+              .
             </P>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2" style={{ gap: "1.5rem", alignContent: "start" }}>

@@ -93,7 +93,7 @@ export const business = {
 
   /** No dollar figures are published. Every project is quoted after a free in-home consultation. */
   pricing: {
-    policy: "Every project is truly custom and quoted after a free in-home consultation.",
+    policy: "Every project is designed for your home and quoted after a free in-home consultation.",
     costDrivers: ["size and layout", "wood", "door style", "finish", "inset vs overlay construction", "hardware"],
   },
   leadTime: {
