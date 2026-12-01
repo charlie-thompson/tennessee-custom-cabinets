@@ -20,9 +20,9 @@ export default function Home() {
       <CraftStory />
       <CollectionsBand />
       <Process />
-      <BuilderSection />
-      <FaqSection />
       <LeadQuiz />
+      <FaqSection />
+      <BuilderSection />
     </main>
   );
 }

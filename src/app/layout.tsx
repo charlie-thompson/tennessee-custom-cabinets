@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import MobileCtaBar from "@/components/MobileCtaBar";
 import JsonLd from "@/components/JsonLd";
 import Tracking from "@/components/Tracking";
 import { localBusinessJsonLd } from "@/lib/business";
@@ -70,6 +71,7 @@ export default function RootLayout({
         <Nav />
         {children}
         <Footer />
+        <MobileCtaBar />
       </body>
     </html>
   );
